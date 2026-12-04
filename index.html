@@ -55,6 +55,85 @@
       box-shadow: 4px 0 8px -2px rgba(0, 0, 0, 0.7);
     }
 
+    /* Mobile View Mode Layout (Auto on <640px or toggled manually on Desktop) */
+    body.mobile-view {
+      max-width: 440px !important;
+      padding-left: 0.5rem !important;
+      padding-right: 0.5rem !important;
+    }
+    @media (min-width: 640px) {
+      body.mobile-view {
+        border-left: 1px solid #27272a;
+        border-right: 1px solid #27272a;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75);
+      }
+      body.light-mode.mobile-view {
+        border-left-color: #d4d4d8;
+        border-right-color: #d4d4d8;
+      }
+    }
+    body.mobile-view #quick-intake-card {
+      display: none !important;
+    }
+    body.mobile-view #schedule-grid-table {
+      min-width: 0 !important;
+      table-layout: fixed;
+    }
+
+    /* Clean Mobile Schedule Toolbar Layout */
+    body.mobile-view #schedule-controls-card {
+      padding: 0.625rem !important;
+    }
+    body.mobile-view #schedule-controls-inner {
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 0.5rem !important;
+    }
+    body.mobile-view #schedule-nav-wrapper {
+      width: 100% !important;
+      display: grid !important;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.375rem;
+    }
+    body.mobile-view #schedule-nav-wrapper > * + * {
+      margin-left: 0 !important;
+    }
+    body.mobile-view #schedule-nav-wrapper > button {
+      width: 100%;
+      justify-content: center;
+      padding-left: 0.5rem;
+      padding-right: 0.5rem;
+    }
+    body.mobile-view #schedule-calendar-popover {
+      right: 0 !important;
+      left: auto !important;
+    }
+    body.mobile-view #schedule-title-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left !important;
+      padding: 0.125rem 0.25rem;
+    }
+    body.mobile-view #schedule-title-sub {
+      display: none !important;
+    }
+    body.mobile-view #schedule-actions-wrap {
+      width: 100% !important;
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+    }
+    body.mobile-view #schedule-view-toggle {
+      flex: 1 1 auto !important;
+    }
+    body.mobile-view #schedule-view-toggle button {
+      flex: 1 1 50% !important;
+      justify-content: center;
+      padding-left: 0.5rem;
+      padding-right: 0.5rem;
+    }
+
     /* ================================================================= */
     /* OPTION 1: CRISP DAYLIGHT MONOCHROME (LIGHT MODE OVERRIDES)        */
     /* ================================================================= */
@@ -262,16 +341,31 @@
         </div>
       </div>
 
-      <!-- LIGHT / DARK MODE TOGGLE (TOP RIGHT) -->
-      <div class="flex items-center bg-zinc-900 border border-zinc-800 rounded-xl p-1 shadow-sm" role="group" aria-label="Color theme toggle">
-        <button type="button" id="btn-theme-light" onclick="setThemeMode('light')" title="Light Mode" aria-label="Switch to Light Mode"
-          class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-zinc-400 hover:text-white flex items-center justify-center">
-          <i class="fa-solid fa-sun"></i>
-        </button>
-        <button type="button" id="btn-theme-dark" onclick="setThemeMode('dark')" title="Dark Mode" aria-label="Switch to Dark Mode"
-          class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-white text-black shadow flex items-center justify-center">
-          <i class="fa-solid fa-moon"></i>
-        </button>
+      <!-- DEVICE VIEW SWITCHER (DESKTOP / MOBILE) + LIGHT / DARK MODE TOGGLE -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <div class="flex items-center bg-zinc-900 border border-zinc-800 rounded-xl p-1 shadow-sm" role="group" aria-label="Device view toggle">
+          <button type="button" id="btn-device-desktop" onclick="setDeviceViewMode('desktop')" title="Desktop View" aria-label="Switch to Desktop View"
+            class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-white text-black shadow flex items-center gap-1.5">
+            <i class="fa-solid fa-desktop"></i>
+            <span class="hidden md:inline">Desktop</span>
+          </button>
+          <button type="button" id="btn-device-mobile" onclick="setDeviceViewMode('mobile')" title="Mobile View" aria-label="Switch to Mobile View"
+            class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-zinc-400 hover:text-white flex items-center gap-1.5">
+            <i class="fa-solid fa-mobile-screen-button"></i>
+            <span class="hidden md:inline">Mobile</span>
+          </button>
+        </div>
+
+        <div class="flex items-center bg-zinc-900 border border-zinc-800 rounded-xl p-1 shadow-sm" role="group" aria-label="Color theme toggle">
+          <button type="button" id="btn-theme-light" onclick="setThemeMode('light')" title="Light Mode" aria-label="Switch to Light Mode"
+            class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-zinc-400 hover:text-white flex items-center justify-center">
+            <i class="fa-solid fa-sun"></i>
+          </button>
+          <button type="button" id="btn-theme-dark" onclick="setThemeMode('dark')" title="Dark Mode" aria-label="Switch to Dark Mode"
+            class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-white text-black shadow flex items-center justify-center">
+            <i class="fa-solid fa-moon"></i>
+          </button>
+        </div>
       </div>
     </header>
 
@@ -294,10 +388,10 @@
     <!-- ================================================================= -->
     <!-- TAB 1: DISPATCH BOARD (INTAKE FORM + OPERATOR SCHEDULE VIEW)      -->
     <!-- ================================================================= -->
-    <section id="tab-content-board" class="space-y-5">
+    <section id="tab-content-board" class="space-y-4">
       
-      <!-- FAST INTAKE FORM FOR DEAN -->
-      <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 shadow-xl">
+      <!-- FAST INTAKE FORM FOR DEAN (HIDDEN IN MOBILE VIEW) -->
+      <div id="quick-intake-card" class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 shadow-xl">
         <div class="flex items-center justify-between mb-3">
           <h2 class="text-xs font-extrabold text-white uppercase tracking-wider flex items-center gap-1.5">
             <i class="fa-solid fa-phone-volume"></i> Quick Phone Intake & Dispatch
@@ -422,7 +516,7 @@
                     class="w-7 h-7 rounded-lg bg-black hover:bg-zinc-800 border border-zinc-800 text-zinc-300 flex items-center justify-center text-xs transition">
                     <i class="fa-solid fa-chevron-left text-[10px]"></i>
                   </button>
-                  <span id="cal-month-label" class="text-xs font-extrabold text-white tracking-wide uppercase">November</span>
+                  <span id="cal-month-label" class="text-xs font-extrabold text-white tracking-wide uppercase">December</span>
                   <button type="button" onclick="changeCalendarMonth(1, event)"
                     class="w-7 h-7 rounded-lg bg-black hover:bg-zinc-800 border border-zinc-800 text-zinc-300 flex items-center justify-center text-xs transition">
                     <i class="fa-solid fa-chevron-right text-[10px]"></i>
@@ -501,11 +595,11 @@
       </div>
 
       <!-- SCHEDULE CONTROLS & VIEWS TOGGLE -->
-      <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-3.5">
-        <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div id="schedule-controls-card" class="bg-zinc-900 border border-zinc-800 rounded-2xl p-3.5">
+        <div id="schedule-controls-inner" class="flex flex-col sm:flex-row items-center justify-between gap-3">
           
-          <!-- DAY NAVIGATION -->
-          <div class="flex items-center space-x-2 w-full sm:w-auto justify-between sm:justify-start">
+          <!-- DAY NAVIGATION + MINI CALENDAR JUMP -->
+          <div id="schedule-nav-wrapper" class="relative flex items-center space-x-2 w-full sm:w-auto justify-between sm:justify-start">
             <button onclick="changeScheduleDay(-1)" class="bg-black hover:bg-zinc-800 border border-zinc-800 px-3 py-1.5 rounded-xl text-xs font-bold text-zinc-300 transition flex items-center gap-1">
               <i class="fa-solid fa-chevron-left text-[10px]"></i> Prev
             </button>
@@ -515,22 +609,76 @@
             <button onclick="changeScheduleDay(1)" class="bg-black hover:bg-zinc-800 border border-zinc-800 px-3 py-1.5 rounded-xl text-xs font-bold text-zinc-300 transition flex items-center gap-1">
               Next <i class="fa-solid fa-chevron-right text-[10px]"></i>
             </button>
+
+            <!-- MINI CALENDAR JUMP BUTTON (TO THE RIGHT OF PREV / TODAY / NEXT) -->
+            <button type="button" id="schedule-cal-trigger" onclick="toggleScheduleCalendar(event)" title="Jump to Date" aria-label="Jump to Date"
+              class="bg-black hover:bg-zinc-800 border border-zinc-800 hover:border-white px-2.5 py-1.5 rounded-xl text-xs font-bold text-white transition flex items-center justify-center">
+              <i class="fa-regular fa-calendar"></i>
+            </button>
+
+            <!-- COMPACT SCHEDULE CALENDAR POPOVER (MATCHING INTAKE DATE BOX) -->
+            <div id="schedule-calendar-popover" onclick="event.stopPropagation()"
+              class="hidden absolute right-0 sm:left-0 sm:right-auto top-full mt-1.5 z-40 w-64 bg-zinc-900 border border-zinc-700 rounded-2xl p-3 shadow-2xl space-y-2.5">
+              
+              <!-- Month Header (No Year) -->
+              <div class="flex items-center justify-between">
+                <button type="button" onclick="changeScheduleCalMonth(-1, event)"
+                  class="w-7 h-7 rounded-lg bg-black hover:bg-zinc-800 border border-zinc-800 text-zinc-300 flex items-center justify-center text-xs transition">
+                  <i class="fa-solid fa-chevron-left text-[10px]"></i>
+                </button>
+                <span id="schedule-cal-month-label" class="text-xs font-extrabold text-white tracking-wide uppercase">December</span>
+                <button type="button" onclick="changeScheduleCalMonth(1, event)"
+                  class="w-7 h-7 rounded-lg bg-black hover:bg-zinc-800 border border-zinc-800 text-zinc-300 flex items-center justify-center text-xs transition">
+                  <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                </button>
+              </div>
+
+              <!-- Weekday Labels -->
+              <div class="grid grid-cols-7 text-center text-[10px] font-bold text-zinc-500">
+                <span>Su</span>
+                <span>Mo</span>
+                <span>Tu</span>
+                <span>We</span>
+                <span>Th</span>
+                <span>Fr</span>
+                <span>Sa</span>
+              </div>
+
+              <!-- Day Cells -->
+              <div id="schedule-cal-days-grid" class="grid grid-cols-7 gap-1 text-center text-xs">
+                <!-- Rendered via JS -->
+              </div>
+
+              <!-- Quick Today / Close Footer -->
+              <div class="pt-2 border-t border-zinc-800 flex items-center justify-between text-[11px]">
+                <button type="button" onclick="selectScheduleCalendarDay(formatDateISO(new Date()), event)"
+                  class="text-white hover:text-zinc-300 font-bold transition">
+                  Today
+                </button>
+                <button type="button" onclick="closeScheduleCalendar()"
+                  class="text-zinc-400 hover:text-white font-semibold transition">
+                  Close
+                </button>
+              </div>
+            </div>
           </div>
 
           <!-- CURRENT SCHEDULE DAY TITLE -->
-          <div class="text-center sm:text-left">
+          <div id="schedule-title-wrap" class="text-center sm:text-left">
             <div id="schedule-day-label" class="text-xs sm:text-sm font-extrabold text-white">Loading Schedule...</div>
-            <p class="text-[10px] text-zinc-400">Operator & Overflow Dispatch Grid</p>
+            <p id="schedule-title-sub" class="text-[10px] text-zinc-400">Operator & Overflow Dispatch Grid</p>
           </div>
 
           <!-- VIEW MODE TOGGLE -->
-          <div class="flex bg-black p-1 rounded-xl border border-zinc-800 w-full sm:w-auto">
-            <button id="btn-view-grid" onclick="setBoardViewMode('grid')" class="flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-bold transition text-black bg-white">
-              <i class="fa-solid fa-table-cells mr-1"></i>Schedule Grid
-            </button>
-            <button id="btn-view-list" onclick="setBoardViewMode('list')" class="flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-bold transition text-zinc-400 hover:text-white">
-              <i class="fa-solid fa-list-ul mr-1"></i>List View
-            </button>
+          <div id="schedule-actions-wrap" class="flex items-center gap-2 w-full sm:w-auto">
+            <div id="schedule-view-toggle" class="flex bg-black p-1 rounded-xl border border-zinc-800 flex-1 sm:flex-none">
+              <button id="btn-view-grid" onclick="setBoardViewMode('grid')" class="flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-bold transition text-black bg-white flex items-center justify-center">
+                <i class="fa-solid fa-table-cells mr-1"></i>Grid
+              </button>
+              <button id="btn-view-list" onclick="setBoardViewMode('list')" class="flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-bold transition text-zinc-400 hover:text-white flex items-center justify-center">
+                <i class="fa-solid fa-list-ul mr-1"></i>List
+              </button>
+            </div>
           </div>
 
         </div>
@@ -552,7 +700,7 @@
       <!-- OPERATOR SCHEDULE GRID VIEW CONTAINER -->
       <div id="container-grid-view" class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden shadow-2xl">
         <div class="overflow-x-auto custom-scrollbar">
-          <table class="w-full text-left border-collapse min-w-[820px]">
+          <table id="schedule-grid-table" class="w-full text-left border-collapse min-w-[820px]">
             <thead>
               <tr id="grid-header-row" class="bg-black text-xs font-bold text-zinc-400 border-b border-zinc-800">
                 <!-- Dynamically Rendered Operator Columns -->
@@ -593,9 +741,12 @@
         </div>
 
         <div class="flex items-center gap-2 w-full sm:w-auto">
-          <label class="text-xs font-bold text-zinc-300">Operator:</label>
+          <span id="driver-cab-truck-badge-desktop" class="hidden sm:inline-flex bg-black border border-zinc-700 text-white font-mono font-black text-xs px-2.5 py-2 rounded-xl">
+            Truck: Bo-24
+          </span>
+          <label class="text-xs font-bold text-zinc-300 shrink-0">Operator:</label>
           <select id="select-driver-view" onchange="switchActiveDriver(this.value)" 
-            class="flex-1 sm:flex-none bg-white text-black font-extrabold px-3 py-2 rounded-xl text-sm focus:outline-none cursor-pointer shadow">
+            class="flex-1 sm:flex-none bg-white text-black font-extrabold px-3.5 py-2.5 rounded-xl text-sm focus:outline-none cursor-pointer shadow">
             <option value="Brett">Brett (Bo-24)</option>
             <option value="CJ">CJ (Bo-18)</option>
             <option value="Ryan">Ryan (Bo-1)</option>
@@ -604,6 +755,19 @@
             <option value="Dean">Dean (Bo-19)</option>
           </select>
         </div>
+      </div>
+
+      <!-- COMPACT QUICK CAB BAR (JUMP TO BOARD OR REFRESH) -->
+      <div class="flex items-center justify-between gap-2 bg-zinc-900/90 border border-zinc-800 rounded-xl px-3 py-2 text-xs">
+        <span class="text-zinc-400 font-semibold flex items-center gap-1.5">
+          <span id="driver-cab-status-dot" class="w-2.5 h-2.5 rounded-full bg-sky-400 inline-block"></span>
+          <span id="driver-cab-active-label" class="text-white font-bold">Brett (Bo-24)</span>
+        </span>
+        <button type="button" onclick="switchTab('board')"
+          class="bg-black hover:bg-zinc-800 border border-zinc-700 text-white font-bold px-3 py-1.5 rounded-lg text-xs transition flex items-center gap-1.5">
+          <i class="fa-solid fa-calendar-days text-[11px]"></i>
+          <span>Full Dispatch Board</span>
+        </button>
       </div>
 
       <!-- DRIVER FILTER SUB-TABS -->
@@ -678,14 +842,14 @@
   </footer>
 
   <!-- ================================================================= -->
-  <!-- MODAL: EDIT / MANAGE JOB (DEAN'S DISPATCH MODAL)                  -->
+  <!-- MODAL: ADD / EDIT / MANAGE JOB (POP-UP WINDOW)                    -->
   <!-- ================================================================= -->
-  <div id="modal-job-manage" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden p-4 flex items-center justify-center">
-    <div class="bg-zinc-900 border border-zinc-700 text-white rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
+  <div id="modal-job-manage" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden p-4 flex items-center justify-center overflow-y-auto">
+    <div class="bg-zinc-900 border border-zinc-700 text-white rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4 my-auto">
       <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
         <div class="flex items-center gap-2">
           <span id="modal-job-id" class="font-mono text-xs font-bold text-white bg-black px-2 py-0.5 rounded border border-zinc-700">BD-1001</span>
-          <h3 class="font-bold text-sm text-white">Manage Crane Job</h3>
+          <h3 id="modal-job-title" class="font-bold text-sm text-white">Manage Crane Job</h3>
         </div>
         <button onclick="closeManageModal()" class="text-zinc-400 hover:text-white p-1">
           <i class="fa-solid fa-xmark text-base"></i>
@@ -694,6 +858,7 @@
 
       <form onsubmit="handleSaveJobEdit(event)" class="space-y-3 text-xs">
         <input type="hidden" id="edit-job-id">
+        <input type="hidden" id="edit-job-mode" value="edit">
         
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <div id="edit-company-wrapper" class="relative">
@@ -843,11 +1008,11 @@
           <button type="button" id="btn-delete-job" onclick="handleDeleteJob()" class="bg-zinc-950 hover:bg-zinc-800 text-zinc-300 font-bold px-3 py-2.5 rounded-xl text-xs transition border border-zinc-700">
             Delete
           </button>
-          <div class="flex gap-2">
+          <div class="flex gap-2 ml-auto">
             <button type="button" onclick="closeManageModal()" class="bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-bold px-3.5 py-2.5 rounded-xl text-xs">
               Cancel
             </button>
-            <button type="submit" class="bg-white hover:bg-zinc-200 text-black font-extrabold px-4 py-2.5 rounded-xl text-xs transition">
+            <button type="submit" id="btn-save-job-modal" class="bg-white hover:bg-zinc-200 text-black font-extrabold px-4 py-2.5 rounded-xl text-xs transition">
               Save Changes
             </button>
           </div>
@@ -1161,12 +1326,51 @@
     let selectedScheduleDate = new Date();
     let calViewYear = new Date().getFullYear();
     let calViewMonth = new Date().getMonth();
+    let scheduleCalViewYear = new Date().getFullYear();
+    let scheduleCalViewMonth = new Date().getMonth();
     let deleteConfirmPending = false;
     let currentTheme = 'dark';
+    let deviceViewMode = 'desktop';
 
     function initTheme() {
       const savedTheme = localStorage.getItem('bodean_theme_mode') || 'dark';
       setThemeMode(savedTheme, false);
+    }
+
+    function initDeviceViewMode() {
+      const isNarrowScreen = window.innerWidth < 640;
+      const savedMode = localStorage.getItem('bodean_device_view_mode');
+      const initialMode = savedMode || (isNarrowScreen ? 'mobile' : 'desktop');
+      setDeviceViewMode(initialMode, false);
+    }
+
+    function setDeviceViewMode(mode, save = true) {
+      deviceViewMode = mode === 'mobile' ? 'mobile' : 'desktop';
+      const isMobile = deviceViewMode === 'mobile';
+      document.body.classList.toggle('mobile-view', isMobile);
+
+      const btnDesktop = document.getElementById('btn-device-desktop');
+      const btnMobile = document.getElementById('btn-device-mobile');
+      if (btnDesktop && btnMobile) {
+        if (isMobile) {
+          btnMobile.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-white text-black shadow flex items-center gap-1.5';
+          btnDesktop.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-zinc-400 hover:text-white flex items-center gap-1.5';
+        } else {
+          btnDesktop.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-white text-black shadow flex items-center gap-1.5';
+          btnMobile.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-zinc-400 hover:text-white flex items-center gap-1.5';
+        }
+      }
+
+      const btnMobileAdd = document.getElementById('btn-mobile-add-job');
+      if (btnMobileAdd) {
+        btnMobileAdd.classList.toggle('hidden', !isMobile);
+      }
+
+      if (save) {
+        localStorage.setItem('bodean_device_view_mode', deviceViewMode);
+      }
+
+      renderScheduleGrid();
     }
 
     function setThemeMode(mode, save = true) {
@@ -1195,11 +1399,15 @@
       selectedScheduleDate = new Date();
       initIntakeDatePicker();
 
-      // Close calendar, company, and city dropdowns when clicking anywhere outside
+      // Close calendars, company, and city dropdowns when clicking anywhere outside
       document.addEventListener('click', function(e) {
         const dateWrapper = document.getElementById('date-picker-wrapper');
         if (dateWrapper && !dateWrapper.contains(e.target)) {
           closeIntakeCalendar();
+        }
+        const schedNavWrapper = document.getElementById('schedule-nav-wrapper');
+        if (schedNavWrapper && !schedNavWrapper.contains(e.target)) {
+          closeScheduleCalendar();
         }
         const formCompWrapper = document.getElementById('form-company-wrapper');
         if (formCompWrapper && !formCompWrapper.contains(e.target)) {
@@ -1225,6 +1433,7 @@
       renderCityDropdown('form', '');
       renderCityDropdown('edit', '');
       updateDriverOptionsForCraneType('form');
+      initDeviceViewMode();
       renderApp();
     };
 
@@ -1557,6 +1766,93 @@
     }
 
     // =================================================================
+    // SCHEDULE JUMP MINI CALENDAR POPOVER (NEXT TO PREV / TODAY / NEXT)
+    // =================================================================
+    function toggleScheduleCalendar(e) {
+      if (e) e.stopPropagation();
+      const popover = document.getElementById('schedule-calendar-popover');
+      const isHidden = popover.classList.contains('hidden');
+      if (isHidden) {
+        scheduleCalViewYear = selectedScheduleDate.getFullYear();
+        scheduleCalViewMonth = selectedScheduleDate.getMonth();
+        renderScheduleCalendar();
+        popover.classList.remove('hidden');
+      } else {
+        popover.classList.add('hidden');
+      }
+    }
+
+    function closeScheduleCalendar() {
+      const popover = document.getElementById('schedule-calendar-popover');
+      if (popover) popover.classList.add('hidden');
+    }
+
+    function changeScheduleCalMonth(delta, e) {
+      if (e) e.stopPropagation();
+      scheduleCalViewMonth += delta;
+      if (scheduleCalViewMonth < 0) {
+        scheduleCalViewMonth = 11;
+        scheduleCalViewYear -= 1;
+      } else if (scheduleCalViewMonth > 11) {
+        scheduleCalViewMonth = 0;
+        scheduleCalViewYear += 1;
+      }
+      renderScheduleCalendar();
+    }
+
+    function selectScheduleCalendarDay(isoStr, e) {
+      if (e) e.stopPropagation();
+      const parsed = parseDateISO(isoStr);
+      if (parsed) {
+        selectedScheduleDate = parsed;
+        renderScheduleGrid();
+      }
+      closeScheduleCalendar();
+    }
+
+    function renderScheduleCalendar() {
+      const monthDate = new Date(scheduleCalViewYear, scheduleCalViewMonth, 1);
+      const monthName = monthDate.toLocaleDateString('en-US', { month: 'long' });
+      document.getElementById('schedule-cal-month-label').innerText = monthName;
+
+      const firstDayIndex = monthDate.getDay();
+      const daysInMonth = new Date(scheduleCalViewYear, scheduleCalViewMonth + 1, 0).getDate();
+      const todayISO = formatDateISO(new Date());
+      const selectedISO = formatDateISO(selectedScheduleDate);
+
+      const daysGrid = document.getElementById('schedule-cal-days-grid');
+      let html = '';
+
+      for (let i = 0; i < firstDayIndex; i++) {
+        html += `<div></div>`;
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const cellDate = new Date(scheduleCalViewYear, scheduleCalViewMonth, day);
+        const cellISO = formatDateISO(cellDate);
+        const isSelected = cellISO === selectedISO;
+        const isToday = cellISO === todayISO;
+
+        let btnClasses = 'w-7 h-7 rounded-lg font-bold flex items-center justify-center transition mx-auto ';
+        if (isSelected) {
+          btnClasses += 'bg-white text-black font-black shadow';
+        } else if (isToday) {
+          btnClasses += 'border border-white/70 text-white hover:bg-zinc-800';
+        } else {
+          btnClasses += 'text-zinc-300 hover:bg-zinc-800';
+        }
+
+        html += `
+          <button type="button" onclick="selectScheduleCalendarDay('${cellISO}', event)" class="${btnClasses}">
+            ${day}
+          </button>
+        `;
+      }
+
+      daysGrid.innerHTML = html;
+    }
+
+    // =================================================================
     // NAVIGATION & VIEW SWITCHING
     // =================================================================
     function switchTab(tab) {
@@ -1587,8 +1883,8 @@
       const btnGrid = document.getElementById('btn-view-grid');
       const btnList = document.getElementById('btn-view-list');
 
-      btnGrid.className = mode === 'grid' ? "flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-bold transition text-black bg-white" : "flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-bold transition text-zinc-400 hover:text-white";
-      btnList.className = mode === 'list' ? "flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-bold transition text-black bg-white" : "flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-bold transition text-zinc-400 hover:text-white";
+      btnGrid.className = mode === 'grid' ? "flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-bold transition text-black bg-white flex items-center justify-center" : "flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-bold transition text-zinc-400 hover:text-white flex items-center justify-center";
+      btnList.className = mode === 'list' ? "flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-bold transition text-black bg-white flex items-center justify-center" : "flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-bold transition text-zinc-400 hover:text-white flex items-center justify-center";
     }
 
     function switchActiveDriver(driverName) {
@@ -1775,25 +2071,50 @@
         ? `${dayTitle} <span class="ml-1.5 text-[10px] bg-white text-black font-black px-2 py-0.5 rounded-full uppercase">Today</span>`
         : dayTitle;
 
+      const isMobile = deviceViewMode === 'mobile';
+
       // Render Horizontal Header Row (Time + Brett, CJ, Ryan, LeRoy, Nick, Dean, Overflow)
       const headerRow = document.getElementById('grid-header-row');
-      let headerHTML = `
-        <th class="py-3 px-3 w-24 text-center sticky left-0 z-20 bg-black sticky-col-shadow border-r border-zinc-800">
-          <span class="text-zinc-500 font-extrabold uppercase">Time</span>
-        </th>
-      `;
+      let headerHTML = isMobile
+        ? `
+          <th class="py-2 px-1 w-12 text-center sticky left-0 z-20 bg-black sticky-col-shadow border-r border-zinc-800">
+            <span class="text-[10px] text-zinc-500 font-extrabold uppercase">Time</span>
+          </th>
+        `
+        : `
+          <th class="py-3 px-3 w-24 text-center sticky left-0 z-20 bg-black sticky-col-shadow border-r border-zinc-800">
+            <span class="text-zinc-500 font-extrabold uppercase">Time</span>
+          </th>
+        `;
 
       SCHEDULE_COLUMNS.forEach(colName => {
         const colLabel = formatDriverLabel(colName);
         const colColor = getDriverColorTheme(colName);
-        headerHTML += `
-          <th class="py-2.5 px-2 text-center min-w-[125px] border-r border-zinc-800/80">
-            <div class="flex items-center justify-center gap-1.5">
-              <span class="w-2.5 h-2.5 rounded-full ${colColor.dot} inline-block shrink-0"></span>
-              <span class="text-xs font-extrabold ${colColor.headerText} whitespace-nowrap">${colLabel}</span>
-            </div>
-          </th>
-        `;
+        const truckLabel = DRIVER_TRUCKS[colName] || 'Open';
+
+        if (isMobile) {
+          // Option A: Stacked Two-Line Column Headers (Line 1: Dot + Driver Name, Line 2: Truck #)
+          headerHTML += `
+            <th class="py-1.5 px-0.5 text-center border-r border-zinc-800/80 overflow-hidden">
+              <div class="flex flex-col items-center justify-center leading-tight">
+                <div class="flex items-center justify-center gap-1 max-w-full">
+                  <span class="w-1.5 h-1.5 rounded-full ${colColor.dot} inline-block shrink-0"></span>
+                  <span class="text-[10px] font-extrabold ${colColor.headerText} truncate">${colName}</span>
+                </div>
+                <span class="text-[9px] font-mono font-bold text-zinc-400 truncate">${truckLabel}</span>
+              </div>
+            </th>
+          `;
+        } else {
+          headerHTML += `
+            <th class="py-2.5 px-2 text-center min-w-[125px] border-r border-zinc-800/80">
+              <div class="flex items-center justify-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full ${colColor.dot} inline-block shrink-0"></span>
+                <span class="text-xs font-extrabold ${colColor.headerText} whitespace-nowrap">${colLabel}</span>
+              </div>
+            </th>
+          `;
+        }
       });
 
       headerRow.innerHTML = headerHTML;
@@ -1806,16 +2127,23 @@
         const isHalfHourBlock = slot.id === '07:00' || slot.id === '07:30' || slot.id === '08:00' || slot.id === '08:30';
         const hourNum = parseInt(slot.id.split(':')[0], 10);
         const isDarkerHour = hourNum % 2 === 0;
+        const compactTimeLabel = slot.label.replace(':00 ', '').replace(' AM', 'a').replace(' PM', 'p');
 
         const tr = document.createElement('tr');
         tr.className = `${isDarkerHour ? 'bg-black' : 'bg-zinc-900'} hover:bg-zinc-800/40 transition`;
 
-        let rowHTML = `
-          <td class="py-2.5 px-2 text-center font-mono font-bold text-[11px] text-zinc-400 sticky left-0 z-10 ${isDarkerHour ? 'bg-black' : 'bg-zinc-900'} sticky-col-shadow border-r border-zinc-800">
-            <div>${slot.label}</div>
-            ${isHalfHourBlock ? '<div class="text-[9px] font-sans font-semibold text-zinc-500">30 min</div>' : ''}
-          </td>
-        `;
+        let rowHTML = isMobile
+          ? `
+            <td class="py-2 px-0.5 text-center font-mono font-bold text-[10px] text-zinc-400 sticky left-0 z-10 ${isDarkerHour ? 'bg-black' : 'bg-zinc-900'} sticky-col-shadow border-r border-zinc-800">
+              <div>${compactTimeLabel}</div>
+            </td>
+          `
+          : `
+            <td class="py-2.5 px-2 text-center font-mono font-bold text-[11px] text-zinc-400 sticky left-0 z-10 ${isDarkerHour ? 'bg-black' : 'bg-zinc-900'} sticky-col-shadow border-r border-zinc-800">
+              <div>${slot.label}</div>
+              ${isHalfHourBlock ? '<div class="text-[9px] font-sans font-semibold text-zinc-500">30 min</div>' : ''}
+            </td>
+          `;
 
         SCHEDULE_COLUMNS.forEach(colName => {
           const slotJobs = jobs.filter(j => {
@@ -1827,41 +2155,57 @@
             return jobDriver === colName;
           });
 
-          rowHTML += `<td class="p-1.5 align-top border-r border-b border-zinc-800/70 min-w-[125px]">`;
+          rowHTML += isMobile
+            ? `<td class="p-0.5 align-top border-r border-b border-zinc-800/70 overflow-hidden">`
+            : `<td class="p-1.5 align-top border-r border-b border-zinc-800/70 min-w-[125px]">`;
 
           if (slotJobs.length > 0) {
             slotJobs.forEach(job => {
               const colColor = getDriverColorTheme(colName);
-              let statusDot = `<span class="w-2 h-2 rounded-full border border-current ${colColor.accentText} inline-block" title="Open"></span>`;
-              if (job.status === 'Accepted') statusDot = `<span class="w-2 h-2 rounded-full ${colColor.dot} inline-block" title="Accepted"></span>`;
-              if (job.status === 'Done') statusDot = `<i class="fa-solid fa-check text-[9px] ${colColor.accentText}" title="Done"></i>`;
+              let statusDot = `<span class="w-2 h-2 rounded-full border border-current ${colColor.accentText} inline-block shrink-0" title="Open"></span>`;
+              if (job.status === 'Accepted') statusDot = `<span class="w-2 h-2 rounded-full ${colColor.dot} inline-block shrink-0" title="Accepted"></span>`;
+              if (job.status === 'Done') statusDot = `<i class="fa-solid fa-check text-[9px] ${colColor.accentText} shrink-0" title="Done"></i>`;
 
               const cityOrAddr = formatJobAddress(job);
               const weightLabel = formatJobWeight(job);
               const specsLabel = formatJobSpecs(job);
               const cardDriverLabel = formatDriverLabel(colName);
 
-              rowHTML += `
-                <div onclick="openManageModal('${job.id}')" 
-                  class="cursor-pointer ${colColor.cardDark} border rounded-xl p-2 mb-1 shadow transition hover:scale-[1.02] active:scale-95 space-y-1">
-                  
-                  <div class="flex items-center justify-between text-[10px]">
-                    <span class="font-bold ${colColor.accentText} truncate max-w-[95px]">${cardDriverLabel}</span>
-                    ${statusDot}
+              if (isMobile) {
+                rowHTML += `
+                  <div onclick="openManageModal('${job.id}')" title="${job.company}${cityOrAddr ? ' • ' + cityOrAddr : ''}"
+                    class="cursor-pointer ${colColor.cardDark} border rounded-lg p-1 mb-0.5 shadow transition active:scale-95 space-y-0.5 overflow-hidden">
+                    <div class="flex items-center justify-between gap-0.5">
+                      <span class="font-extrabold text-white text-[9px] leading-tight truncate">${job.company}</span>
+                      ${statusDot}
+                    </div>
+                    ${job.city ? `<div class="text-[8px] text-zinc-300 leading-tight truncate">${job.city}</div>` : ''}
+                    ${job.craneType ? `<div class="text-[8px] font-mono font-bold ${colColor.accentText} leading-tight truncate">${job.craneType}</div>` : ''}
                   </div>
+                `;
+              } else {
+                rowHTML += `
+                  <div onclick="openManageModal('${job.id}')" 
+                    class="cursor-pointer ${colColor.cardDark} border rounded-xl p-2 mb-1 shadow transition hover:scale-[1.02] active:scale-95 space-y-1">
+                    
+                    <div class="flex items-center justify-between text-[10px]">
+                      <span class="font-bold ${colColor.accentText} truncate max-w-[95px]">${cardDriverLabel}</span>
+                      ${statusDot}
+                    </div>
 
-                  <div class="font-extrabold text-white text-xs leading-tight truncate">${job.company}</div>
-                  ${job.contractor ? `<div class="text-[10px] text-zinc-300 truncate">${job.contractor}</div>` : ''}
-                  
-                  ${specsLabel ? `<div class="text-[10px] font-bold text-zinc-200 truncate">${specsLabel}</div>` : ''}
-                  ${cityOrAddr ? `<div class="text-[10px] text-zinc-300 truncate">${cityOrAddr}</div>` : ''}
+                    <div class="font-extrabold text-white text-xs leading-tight truncate">${job.company}</div>
+                    ${job.contractor ? `<div class="text-[10px] text-zinc-300 truncate">${job.contractor}</div>` : ''}
+                    
+                    ${specsLabel ? `<div class="text-[10px] font-bold text-zinc-200 truncate">${specsLabel}</div>` : ''}
+                    ${cityOrAddr ? `<div class="text-[10px] text-zinc-300 truncate">${cityOrAddr}</div>` : ''}
 
-                  <div class="flex items-center justify-between text-[9px] text-zinc-400 font-mono gap-1">
-                    <span class="truncate">${job.po || 'No PO'}</span>
-                    ${weightLabel ? `<span class="text-white font-bold shrink-0">${weightLabel}</span>` : ''}
+                    <div class="flex items-center justify-between text-[9px] text-zinc-400 font-mono gap-1">
+                      <span class="truncate">${job.po || 'No PO'}</span>
+                      ${weightLabel ? `<span class="text-white font-bold shrink-0">${weightLabel}</span>` : ''}
+                    </div>
                   </div>
-                </div>
-              `;
+                `;
+              }
             });
           } else {
             rowHTML += `
@@ -1948,6 +2292,18 @@
       const container = document.getElementById('driver-jobs-feed');
       container.innerHTML = '';
 
+      const truckNum = DRIVER_TRUCKS[activeDriver] || 'Bo-24';
+      const driverColor = getDriverColorTheme(activeDriver);
+      const mobileBadge = document.getElementById('driver-cab-truck-badge');
+      const desktopBadge = document.getElementById('driver-cab-truck-badge-desktop');
+      const activeLabel = document.getElementById('driver-cab-active-label');
+      const statusDot = document.getElementById('driver-cab-status-dot');
+
+      if (mobileBadge) mobileBadge.innerText = truckNum;
+      if (desktopBadge) desktopBadge.innerText = `Truck: ${truckNum}`;
+      if (activeLabel) activeLabel.innerText = formatDriverLabel(activeDriver);
+      if (statusDot) statusDot.className = `w-2.5 h-2.5 rounded-full ${driverColor.dot} inline-block`;
+
       const assignedJobs = jobs.filter(j => normalizeDriverKey(j.driver) === activeDriver);
       const openJobs = jobs.filter(j => !j.driver || j.driver === '' || j.driver === 'Overflow');
 
@@ -1976,29 +2332,50 @@
         let primaryBtnHTML = '';
         if (!job.driver || job.driver === 'Overflow' || job.status === 'Open') {
           primaryBtnHTML = `
-            <button onclick="acceptJobDriver('${job.id}')" class="w-full bg-white hover:bg-zinc-200 text-black font-extrabold py-3.5 rounded-xl text-sm shadow-lg transition active:scale-95 flex items-center justify-center gap-2">
+            <button onclick="acceptJobDriver('${job.id}')" class="w-full bg-white hover:bg-zinc-200 text-black font-extrabold py-4 rounded-xl text-sm shadow-lg transition active:scale-95 flex items-center justify-center gap-2">
               <i class="fa-solid fa-check-circle text-base"></i>
               <span>Accept & Lock In Job</span>
             </button>
           `;
         } else if (job.status === 'Accepted') {
           primaryBtnHTML = `
-            <button onclick="markJobDoneDriver('${job.id}')" class="w-full bg-white hover:bg-zinc-200 text-black font-extrabold py-3.5 rounded-xl text-sm shadow-lg transition active:scale-95 flex items-center justify-center gap-2">
+            <button onclick="markJobDoneDriver('${job.id}')" class="w-full bg-white hover:bg-zinc-200 text-black font-extrabold py-4 rounded-xl text-sm shadow-lg transition active:scale-95 flex items-center justify-center gap-2">
               <i class="fa-solid fa-flag-checkered text-base"></i>
               <span>Mark Done (Invoice Created)</span>
             </button>
           `;
         } else if (job.status === 'Done') {
           primaryBtnHTML = `
-            <div class="w-full bg-black border border-white/40 text-white font-bold py-2.5 rounded-xl text-center text-xs flex items-center justify-center gap-1.5">
+            <div class="w-full bg-black border border-white/40 text-white font-bold py-3 rounded-xl text-center text-xs flex items-center justify-center gap-1.5">
               <i class="fa-solid fa-circle-check"></i> Completed & Auto-Invoiced
             </div>
           `;
         }
 
+        const quickActionsHTML = fullAddress
+          ? `<div class="grid grid-cols-2 gap-2 pt-1">
+               <a href="https://maps.google.com/?q=${encodeURIComponent(fullAddress)}" target="_blank"
+                 class="bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-white font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 transition">
+                 <i class="fa-solid fa-diamond-turn-right"></i>
+                 <span>Open Maps</span>
+               </a>
+               <a href="tel:6045550199"
+                 class="bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-white font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 transition">
+                 <i class="fa-solid fa-phone"></i>
+                 <span>Call Dispatch</span>
+               </a>
+             </div>`
+          : `<div class="pt-1">
+               <a href="tel:6045550199"
+                 class="w-full bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-white font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 transition">
+                 <i class="fa-solid fa-phone"></i>
+                 <span>Call Dispatch</span>
+               </a>
+             </div>`;
+
         const addressBlock = fullAddress
           ? `<a href="https://maps.google.com/?q=${encodeURIComponent(fullAddress)}" target="_blank" class="text-sm font-bold text-white hover:underline flex items-center gap-1.5">
-               <i class="fa-solid fa-diamond-turn-right text-base"></i>
+               <i class="fa-solid fa-location-dot text-sm"></i>
                <span>${fullAddress}</span>
              </a>`
           : `<span class="text-sm font-semibold text-zinc-500">Site Address TBD</span>`;
@@ -2027,6 +2404,7 @@
           <div class="bg-black p-3 rounded-xl border border-zinc-800 space-y-1">
             <div class="text-[11px] text-zinc-400">Site Address:</div>
             ${addressBlock}
+            ${quickActionsHTML}
           </div>
 
           ${primaryBtnHTML}
@@ -2110,16 +2488,68 @@
     }
 
     // =================================================================
-    // MANAGE JOB MODAL (DEAN)
+    // ADD / MANAGE JOB MODAL (POP-UP WINDOW FOR CREATE & EDIT)
     // =================================================================
+    function getNextJobId() {
+      const maxNum = jobs.reduce((max, j) => {
+        const num = parseInt((j.id || '').replace('BD-', ''), 10);
+        return !isNaN(num) && num > max ? num : max;
+      }, 1000);
+      return `BD-${maxNum + 1}`;
+    }
+
+    function openCreateJobModal(dateStr, timeslot, colName) {
+      deleteConfirmPending = false;
+      const nextId = getNextJobId();
+
+      document.getElementById('edit-job-mode').value = 'create';
+      document.getElementById('edit-job-id').value = nextId;
+      document.getElementById('modal-job-id').innerText = nextId;
+      document.getElementById('modal-job-title').innerText = 'Add Crane Job';
+
+      const delBtn = document.getElementById('btn-delete-job');
+      delBtn.classList.add('hidden');
+
+      const saveBtn = document.getElementById('btn-save-job-modal');
+      saveBtn.innerText = 'Add Job to Schedule';
+      saveBtn.className = 'bg-green-400 hover:bg-green-300 text-zinc-950 font-extrabold px-4 py-2.5 rounded-xl text-xs transition shadow';
+
+      document.getElementById('edit-company').value = '';
+      closeCompanyDropdown('edit');
+      document.getElementById('edit-contractor').value = '';
+      document.getElementById('edit-po').value = '';
+      document.getElementById('edit-city').value = '';
+      closeCityDropdown('edit');
+      document.getElementById('edit-address').value = '';
+      document.getElementById('edit-crane-type').value = '';
+      updateDriverOptionsForCraneType('edit');
+      document.getElementById('edit-driver').value = normalizeDriverKey(colName) || '';
+      document.getElementById('edit-job-type').value = '';
+      document.getElementById('edit-date').value = dateStr || formatDateISO(selectedScheduleDate);
+      document.getElementById('edit-timeslot').value = timeslot || '';
+      document.getElementById('edit-weight').value = '';
+      document.getElementById('edit-weight-unit').value = 'lb';
+      document.getElementById('edit-status').value = 'Open';
+
+      document.getElementById('modal-job-manage').classList.remove('hidden');
+    }
+
     function openManageModal(jobId) {
       const job = jobs.find(j => j.id === jobId);
       if (!job) return;
 
       deleteConfirmPending = false;
+      document.getElementById('edit-job-mode').value = 'edit';
+      document.getElementById('modal-job-title').innerText = 'Manage Crane Job';
+
       const delBtn = document.getElementById('btn-delete-job');
+      delBtn.classList.remove('hidden');
       delBtn.innerText = 'Delete';
       delBtn.className = 'bg-zinc-950 hover:bg-zinc-800 text-zinc-300 font-bold px-3 py-2.5 rounded-xl text-xs transition border border-zinc-700';
+
+      const saveBtn = document.getElementById('btn-save-job-modal');
+      saveBtn.innerText = 'Save Changes';
+      saveBtn.className = 'bg-white hover:bg-zinc-200 text-black font-extrabold px-4 py-2.5 rounded-xl text-xs transition';
 
       document.getElementById('edit-job-id').value = job.id;
       document.getElementById('modal-job-id').innerText = job.id;
@@ -2151,15 +2581,57 @@
 
     function handleSaveJobEdit(e) {
       e.preventDefault();
+      const mode = document.getElementById('edit-job-mode').value || 'edit';
       const jobId = document.getElementById('edit-job-id').value;
-      const job = jobs.find(j => j.id === jobId);
-      if (!job) return;
 
       const updatedCompany = document.getElementById('edit-company').value.trim();
       if (!updatedCompany) {
         showToast('Please enter a Customer / Company name.', 'error');
         return;
       }
+
+      if (mode === 'create') {
+        const newJob = {
+          id: jobId || getNextJobId(),
+          company: updatedCompany,
+          contractor: document.getElementById('edit-contractor').value.trim(),
+          po: document.getElementById('edit-po').value.trim(),
+          driver: document.getElementById('edit-driver').value,
+          city: document.getElementById('edit-city').value.trim(),
+          address: document.getElementById('edit-address').value.trim(),
+          craneType: document.getElementById('edit-crane-type').value,
+          jobType: document.getElementById('edit-job-type').value,
+          date: document.getElementById('edit-date').value,
+          timeslot: document.getElementById('edit-timeslot').value,
+          weight: document.getElementById('edit-weight').value.trim(),
+          weightUnit: document.getElementById('edit-weight-unit').value || 'lb',
+          status: document.getElementById('edit-status').value || 'Open',
+          completedAt: null,
+          invoiceNum: null
+        };
+
+        if (newJob.status === 'Done') {
+          newJob.completedAt = new Date().toISOString();
+          const doneJobs = jobs.filter(j => j.invoiceNum);
+          newJob.invoiceNum = `BD-INV-${1001 + doneJobs.length}`;
+        }
+
+        jobs.unshift(newJob);
+
+        if (newJob.date) {
+          const parsed = parseDateISO(newJob.date);
+          if (parsed) selectedScheduleDate = parsed;
+        }
+
+        saveState();
+        closeManageModal();
+        renderApp();
+        showToast(`Added ${newJob.company} (${newJob.id})`);
+        return;
+      }
+
+      const job = jobs.find(j => j.id === jobId);
+      if (!job) return;
 
       job.company = updatedCompany;
       job.contractor = document.getElementById('edit-contractor').value.trim();
