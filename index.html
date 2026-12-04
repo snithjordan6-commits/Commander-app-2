@@ -135,7 +135,7 @@
     }
 
     /* ================================================================= */
-    /* OPTION 1: CRISP DAYLIGHT MONOCHROME (LIGHT MODE OVERRIDES)        */
+    /* CRISP DAYLIGHT MONOCHROME (LIGHT MODE OVERRIDES)                  */
     /* ================================================================= */
     body.light-mode {
       background-color: #f4f4f5;
@@ -324,14 +324,11 @@
   <div>
     <header class="flex items-center justify-between pb-3 border-b border-zinc-800">
       <div class="flex items-center space-x-3">
-        <!-- Option 4: Command Chevron & Boom Vector (Two stacked sharp white chevrons angled upward-right) -->
+        <!-- Command Chevron & Boom Vector -->
         <div class="brand-logo-badge w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-black border-2 border-white flex items-center justify-center shrink-0 shadow-md" aria-hidden="true">
           <svg viewBox="0 0 36 36" class="w-7 h-7 sm:w-8 sm:h-8 text-white" fill="currentColor">
-            <!-- Upper / Lead Command Chevron -->
             <polygon points="14,8 28,8 28,22 24.5,18.5 22.5,13.5 17.5,11.5" />
-            <!-- Lower / Secondary Stacked Command Chevron -->
             <polygon points="7,15 21,15 21,29 17.5,25.5 15.5,20.5 10.5,18.5" />
-            <!-- Boom Pivot Anchor -->
             <circle cx="9.5" cy="26.5" r="2.2" />
           </svg>
         </div>
@@ -399,7 +396,7 @@
         </div>
 
         <form id="intake-form" onsubmit="handleAddJob(event)" class="space-y-3">
-          <!-- Row 1: Company / Customer Name (Required Hybrid Text + Dropdown), Contractor, PO # & Weight (Optional) -->
+          <!-- Row 1: Company / Customer Name (Required Hybrid Text + Dropdown), Contractor, PO # & Weight -->
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
             <div id="form-company-wrapper" class="relative sm:col-span-4">
               <label class="block text-xs font-semibold text-zinc-400 mb-1">Company / Customer Name *</label>
@@ -416,7 +413,6 @@
               </div>
               <div id="form-company-dropdown" onclick="event.stopPropagation()"
                 class="hidden absolute left-0 right-0 top-full mt-1.5 z-40 max-h-56 overflow-y-auto custom-scrollbar bg-zinc-900 border border-zinc-700 rounded-2xl py-1.5 shadow-2xl">
-                <!-- Rendered via JS -->
               </div>
             </div>
             <div class="sm:col-span-3">
@@ -444,7 +440,7 @@
             </div>
           </div>
 
-          <!-- Row 2: City Hybrid Input + Dropdown (Left, Alphabetical) & Site Address (Right) - Both Optional -->
+          <!-- Row 2: City Hybrid Input + Dropdown & Site Address -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div id="form-city-wrapper" class="relative">
               <label class="block text-xs font-semibold text-zinc-400 mb-1">City</label>
@@ -461,7 +457,6 @@
               </div>
               <div id="form-city-dropdown" onclick="event.stopPropagation()"
                 class="hidden absolute left-0 right-0 top-full mt-1.5 z-40 max-h-56 overflow-y-auto custom-scrollbar bg-zinc-900 border border-zinc-700 rounded-2xl py-1.5 shadow-2xl">
-                <!-- Rendered via JS -->
               </div>
             </div>
             <div class="sm:col-span-2">
@@ -471,7 +466,7 @@
             </div>
           </div>
 
-          <!-- Row 3: Crane Type & Job Type (Optional Equipment & Job Specs) -->
+          <!-- Row 3: Crane Type & Job Type -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-semibold text-zinc-400 mb-1">Crane Type</label>
@@ -495,7 +490,7 @@
             </div>
           </div>
 
-          <!-- Row 4: Date (Popover Calendar without Year), Time Slot, Assign Driver - All Optional -->
+          <!-- Row 4: Date, Time Slot (with Custom Time input), Assign Driver -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div id="date-picker-wrapper" class="relative">
               <label class="block text-xs font-semibold text-zinc-400 mb-1">Date</label>
@@ -509,8 +504,6 @@
               <!-- COMPACT CALENDAR POPOVER (NO YEAR, AUTO-SELECTS TODAY) -->
               <div id="intake-calendar-popover" onclick="event.stopPropagation()"
                 class="hidden absolute left-0 top-full mt-1.5 z-40 w-64 bg-zinc-900 border border-zinc-700 rounded-2xl p-3 shadow-2xl space-y-2.5">
-                
-                <!-- Month Header (No Year) -->
                 <div class="flex items-center justify-between">
                   <button type="button" onclick="changeCalendarMonth(-1, event)"
                     class="w-7 h-7 rounded-lg bg-black hover:bg-zinc-800 border border-zinc-800 text-zinc-300 flex items-center justify-center text-xs transition">
@@ -522,54 +515,33 @@
                     <i class="fa-solid fa-chevron-right text-[10px]"></i>
                   </button>
                 </div>
-
-                <!-- Weekday Labels -->
                 <div class="grid grid-cols-7 text-center text-[10px] font-bold text-zinc-500">
-                  <span>Su</span>
-                  <span>Mo</span>
-                  <span>Tu</span>
-                  <span>We</span>
-                  <span>Th</span>
-                  <span>Fr</span>
-                  <span>Sa</span>
+                  <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
                 </div>
-
-                <!-- Day Cells -->
-                <div id="cal-days-grid" class="grid grid-cols-7 gap-1 text-center text-xs">
-                  <!-- Rendered via JS -->
-                </div>
-
-                <!-- Quick Today / Clear Footer -->
+                <div id="cal-days-grid" class="grid grid-cols-7 gap-1 text-center text-xs"></div>
                 <div class="pt-2 border-t border-zinc-800 flex items-center justify-between text-[11px]">
                   <button type="button" onclick="selectCalendarDay(formatDateISO(new Date()), event)"
-                    class="text-white hover:text-zinc-300 font-bold transition">
-                    Today
-                  </button>
+                    class="text-white hover:text-zinc-300 font-bold transition">Today</button>
                   <button type="button" onclick="clearIntakeDate(event)"
-                    class="text-zinc-400 hover:text-white font-semibold transition">
-                    Clear
-                  </button>
+                    class="text-zinc-400 hover:text-white font-semibold transition">Clear</button>
                 </div>
               </div>
             </div>
 
             <div>
               <label class="block text-xs font-semibold text-zinc-400 mb-1">Time Slot</label>
-              <select id="form-timeslot" class="w-full bg-black border border-zinc-800 rounded-xl px-3 py-2.5 text-sm text-white font-bold focus:outline-none focus:border-white">
+              <select id="form-timeslot" onchange="handleTimeslotSelectChange('form')" class="w-full bg-black border border-zinc-800 rounded-xl px-3 py-2.5 text-sm text-white font-bold focus:outline-none focus:border-white">
                 <option value="" selected>-- Optional / Unscheduled --</option>
-                <option value="07:00">7:00 AM</option>
-                <option value="07:30">7:30 AM</option>
-                <option value="08:00">8:00 AM</option>
-                <option value="08:30">8:30 AM</option>
-                <option value="09:00">9:00 AM</option>
-                <option value="10:00">10:00 AM</option>
-                <option value="11:00">11:00 AM</option>
-                <option value="12:00">12:00 PM</option>
-                <option value="13:00">1:00 PM</option>
-                <option value="14:00">2:00 PM</option>
-                <option value="15:00">3:00 PM</option>
-                <option value="16:00">4:00 PM</option>
+                <option value="custom">Custom Time...</option>
+                <option value="08:00">8:00am</option>
+                <option value="09:00">9:00am</option>
+                <option value="10:00">10:00am</option>
+                <option value="12:00">12:00pm</option>
+                <option value="14:00">2:00pm</option>
+                <option value="16:00">4:00pm</option>
               </select>
+              <input type="text" id="form-custom-time" placeholder="Enter custom time (e.g. 6:30am)"
+                class="hidden mt-2 w-full bg-black border border-white/60 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-white font-semibold">
             </div>
 
             <div>
@@ -587,10 +559,10 @@
             </div>
           </div>
 
-          <!-- Row 5: Description / Dispatch Notes (Optional) -->
+          <!-- Row 5: Description / Dispatch Notes (directly above Add Job to Schedule) -->
           <div>
-            <label class="block text-xs font-semibold text-zinc-400 mb-1">Description / Dispatch Notes</label>
-            <input type="text" id="form-notes" placeholder="e.g. Overhead wires on north side, call Dave at gate..."
+            <label for="form-notes" class="block text-xs font-semibold text-zinc-400 mb-1">Description / Notes</label>
+            <input type="text" id="form-notes" placeholder="e.g. Lift HVAC unit to north roof, call foreman on arrival..."
               class="w-full bg-black border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-white font-medium">
           </div>
 
@@ -617,17 +589,15 @@
               Next <i class="fa-solid fa-chevron-right text-[10px]"></i>
             </button>
 
-            <!-- MINI CALENDAR JUMP BUTTON (TO THE RIGHT OF PREV / TODAY / NEXT) -->
+            <!-- MINI CALENDAR JUMP BUTTON -->
             <button type="button" id="schedule-cal-trigger" onclick="toggleScheduleCalendar(event)" title="Jump to Date" aria-label="Jump to Date"
               class="bg-black hover:bg-zinc-800 border border-zinc-800 hover:border-white px-2.5 py-1.5 rounded-xl text-xs font-bold text-white transition flex items-center justify-center">
               <i class="fa-regular fa-calendar"></i>
             </button>
 
-            <!-- COMPACT SCHEDULE CALENDAR POPOVER (MATCHING INTAKE DATE BOX) -->
+            <!-- COMPACT SCHEDULE CALENDAR POPOVER -->
             <div id="schedule-calendar-popover" onclick="event.stopPropagation()"
               class="hidden absolute right-0 sm:left-0 sm:right-auto top-full mt-1.5 z-40 w-64 bg-zinc-900 border border-zinc-700 rounded-2xl p-3 shadow-2xl space-y-2.5">
-              
-              <!-- Month Header (No Year) -->
               <div class="flex items-center justify-between">
                 <button type="button" onclick="changeScheduleCalMonth(-1, event)"
                   class="w-7 h-7 rounded-lg bg-black hover:bg-zinc-800 border border-zinc-800 text-zinc-300 flex items-center justify-center text-xs transition">
@@ -639,33 +609,15 @@
                   <i class="fa-solid fa-chevron-right text-[10px]"></i>
                 </button>
               </div>
-
-              <!-- Weekday Labels -->
               <div class="grid grid-cols-7 text-center text-[10px] font-bold text-zinc-500">
-                <span>Su</span>
-                <span>Mo</span>
-                <span>Tu</span>
-                <span>We</span>
-                <span>Th</span>
-                <span>Fr</span>
-                <span>Sa</span>
+                <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
               </div>
-
-              <!-- Day Cells -->
-              <div id="schedule-cal-days-grid" class="grid grid-cols-7 gap-1 text-center text-xs">
-                <!-- Rendered via JS -->
-              </div>
-
-              <!-- Quick Today / Close Footer -->
+              <div id="schedule-cal-days-grid" class="grid grid-cols-7 gap-1 text-center text-xs"></div>
               <div class="pt-2 border-t border-zinc-800 flex items-center justify-between text-[11px]">
                 <button type="button" onclick="selectScheduleCalendarDay(formatDateISO(new Date()), event)"
-                  class="text-white hover:text-zinc-300 font-bold transition">
-                  Today
-                </button>
+                  class="text-white hover:text-zinc-300 font-bold transition">Today</button>
                 <button type="button" onclick="closeScheduleCalendar()"
-                  class="text-zinc-400 hover:text-white font-semibold transition">
-                  Close
-                </button>
+                  class="text-zinc-400 hover:text-white font-semibold transition">Close</button>
               </div>
             </div>
           </div>
@@ -691,7 +643,7 @@
         </div>
       </div>
 
-      <!-- UNSCHEDULED / TBD JOBS BAR (ONLY SHOWN WHEN UNSCHEDULED JOBS EXIST) -->
+      <!-- UNSCHEDULED / TBD JOBS BAR -->
       <div id="unscheduled-jobs-bar" class="hidden bg-zinc-900 border border-zinc-700 rounded-2xl p-3.5 space-y-2.5 shadow-lg">
         <div class="flex items-center justify-between">
           <span class="text-xs font-extrabold text-white uppercase tracking-wider flex items-center gap-1.5">
@@ -699,22 +651,20 @@
           </span>
           <span class="text-[11px] text-zinc-400">Tap a card to assign date & time</span>
         </div>
-        <div id="unscheduled-jobs-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-          <!-- Rendered via JS -->
-        </div>
+        <div id="unscheduled-jobs-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
       </div>
 
-      <!-- OPERATOR SCHEDULE GRID VIEW CONTAINER -->
+      <!-- OPERATOR SCHEDULE GRID VIEW CONTAINER (DRIVERS VERTICAL, TIME SLOTS HORIZONTAL) -->
       <div id="container-grid-view" class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden shadow-2xl">
         <div class="overflow-x-auto custom-scrollbar">
           <table id="schedule-grid-table" class="w-full text-left border-collapse min-w-[820px]">
             <thead>
               <tr id="grid-header-row" class="bg-black text-xs font-bold text-zinc-400 border-b border-zinc-800">
-                <!-- Dynamically Rendered Operator Columns -->
+                <!-- Dynamically Rendered Time Slot Columns -->
               </tr>
             </thead>
             <tbody id="grid-body-rows" class="divide-y divide-zinc-800/70 text-xs">
-              <!-- Dynamically Rendered Time Slot Rows -->
+              <!-- Dynamically Rendered Driver Rows -->
             </tbody>
           </table>
         </div>
@@ -726,9 +676,7 @@
           <span class="font-bold text-white uppercase tracking-wider text-[11px]">All Board Jobs</span>
           <span id="board-count-badge" class="font-mono bg-zinc-900 px-2 py-0.5 rounded border border-zinc-800 text-zinc-200">0 Jobs</span>
         </div>
-        <div id="board-jobs-list" class="space-y-3">
-          <!-- Rendered via JS -->
-        </div>
+        <div id="board-jobs-list" class="space-y-3"></div>
       </div>
 
     </section>
@@ -764,7 +712,7 @@
         </div>
       </div>
 
-      <!-- COMPACT QUICK CAB BAR (JUMP TO BOARD OR REFRESH) -->
+      <!-- COMPACT QUICK CAB BAR -->
       <div class="flex items-center justify-between gap-2 bg-zinc-900/90 border border-zinc-800 rounded-xl px-3 py-2 text-xs">
         <span class="text-zinc-400 font-semibold flex items-center gap-1.5">
           <span id="driver-cab-status-dot" class="w-2.5 h-2.5 rounded-full bg-sky-400 inline-block"></span>
@@ -788,9 +736,7 @@
       </div>
 
       <!-- DRIVER JOB CARDS FEED -->
-      <div id="driver-jobs-feed" class="space-y-4">
-        <!-- Rendered via JS -->
-      </div>
+      <div id="driver-jobs-feed" class="space-y-4"></div>
 
     </section>
 
@@ -833,9 +779,7 @@
       </div>
 
       <!-- INVOICE LIST CARDS -->
-      <div id="invoices-list" class="space-y-3">
-        <!-- Rendered via JS -->
-      </div>
+      <div id="invoices-list" class="space-y-3"></div>
 
     </section>
   </div>
@@ -883,7 +827,6 @@
             </div>
             <div id="edit-company-dropdown" onclick="event.stopPropagation()"
               class="hidden absolute left-0 right-0 top-full mt-1 z-50 max-h-48 overflow-y-auto custom-scrollbar bg-zinc-900 border border-zinc-700 rounded-xl py-1 shadow-2xl">
-              <!-- Rendered via JS -->
             </div>
           </div>
 
@@ -930,7 +873,6 @@
             </div>
             <div id="edit-city-dropdown" onclick="event.stopPropagation()"
               class="hidden absolute left-0 right-0 top-full mt-1 z-50 max-h-48 overflow-y-auto custom-scrollbar bg-zinc-900 border border-zinc-700 rounded-xl py-1 shadow-2xl">
-              <!-- Rendered via JS -->
             </div>
           </div>
           <div class="sm:col-span-2">
@@ -969,21 +911,18 @@
           </div>
           <div>
             <label class="block text-zinc-400 mb-1 font-semibold">Time Slot</label>
-            <select id="edit-timeslot" class="w-full bg-black border border-zinc-800 rounded-xl px-2.5 py-2 text-white font-bold focus:outline-none focus:border-white">
+            <select id="edit-timeslot" onchange="handleTimeslotSelectChange('edit')" class="w-full bg-black border border-zinc-800 rounded-xl px-2.5 py-2 text-white font-bold focus:outline-none focus:border-white">
               <option value="">-- Unscheduled --</option>
-              <option value="07:00">7:00 AM</option>
-              <option value="07:30">7:30 AM</option>
-              <option value="08:00">8:00 AM</option>
-              <option value="08:30">8:30 AM</option>
-              <option value="09:00">9:00 AM</option>
-              <option value="10:00">10:00 AM</option>
-              <option value="11:00">11:00 AM</option>
-              <option value="12:00">12:00 PM</option>
-              <option value="13:00">1:00 PM</option>
-              <option value="14:00">2:00 PM</option>
-              <option value="15:00">3:00 PM</option>
-              <option value="16:00">4:00 PM</option>
+              <option value="custom">Custom Time...</option>
+              <option value="08:00">8:00am</option>
+              <option value="09:00">9:00am</option>
+              <option value="10:00">10:00am</option>
+              <option value="12:00">12:00pm</option>
+              <option value="14:00">2:00pm</option>
+              <option value="16:00">4:00pm</option>
             </select>
+            <input type="text" id="edit-custom-time" placeholder="e.g. 6:30am"
+              class="hidden mt-1.5 w-full bg-black border border-white/60 rounded-xl px-3 py-1.5 text-white font-semibold focus:outline-none focus:border-white">
           </div>
         </div>
 
@@ -1012,8 +951,8 @@
         </div>
 
         <div>
-          <label class="block text-zinc-400 mb-1 font-semibold">Description / Dispatch Notes</label>
-          <input type="text" id="edit-notes" placeholder="e.g. Overhead wires on north side, call Dave at gate..."
+          <label for="edit-notes" class="block text-zinc-400 mb-1 font-semibold">Description / Notes</label>
+          <input type="text" id="edit-notes" placeholder="e.g. Lift HVAC unit to north roof, call foreman on arrival..."
             class="w-full bg-black border border-zinc-800 rounded-xl px-3 py-2 text-white font-medium focus:outline-none focus:border-white">
         </div>
 
@@ -1027,6 +966,48 @@
             </button>
             <button type="submit" id="btn-save-job-modal" class="bg-white hover:bg-zinc-200 text-black font-extrabold px-4 py-2.5 rounded-xl text-xs transition">
               Save Changes
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================================================================= -->
+  <!-- MODAL: ENTER CUSTOM TIME FOR "+" COLUMN HEADER                    -->
+  <!-- ================================================================= -->
+  <div id="modal-custom-time" onclick="if(event.target === this) closeCustomTimeModal()"
+    class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden p-4 flex items-center justify-center">
+    <div class="bg-zinc-900 border border-zinc-700 text-white rounded-2xl max-w-xs w-full p-4 shadow-2xl space-y-3.5">
+      <div class="flex items-center justify-between border-b border-zinc-800 pb-2.5">
+        <div class="flex items-center gap-2">
+          <i class="fa-regular fa-clock text-white text-sm"></i>
+          <h3 class="font-bold text-sm text-white">Custom Time</h3>
+        </div>
+        <button type="button" onclick="closeCustomTimeModal()" class="text-zinc-400 hover:text-white p-1" aria-label="Close custom time modal">
+          <i class="fa-solid fa-xmark text-base"></i>
+        </button>
+      </div>
+
+      <!-- Manual Custom Time Entry Only -->
+      <form onsubmit="handleCustomTimeFormSubmit(event)" class="space-y-2.5">
+        <label for="custom-col-time-input" class="block text-xs font-semibold text-zinc-400">Enter Custom Time</label>
+        <input type="text" id="custom-col-time-input" placeholder="e.g. 6:30am or 7:15am" autocomplete="off"
+          class="w-full bg-black border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm text-white font-semibold focus:outline-none focus:border-white">
+
+        <div class="pt-1 flex items-center justify-between gap-2">
+          <button type="button" id="btn-reset-custom-time" onclick="clearCustomColumnTime()"
+            class="hidden bg-zinc-950 hover:bg-zinc-800 text-zinc-300 font-bold px-3 py-2 rounded-xl text-xs transition border border-zinc-700">
+            Reset to +
+          </button>
+          <div class="flex gap-2 ml-auto">
+            <button type="button" onclick="closeCustomTimeModal()"
+              class="bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-bold px-3.5 py-2 rounded-xl text-xs transition">
+              Cancel
+            </button>
+            <button type="submit"
+              class="bg-white hover:bg-zinc-200 text-black font-extrabold px-4 py-2 rounded-xl text-xs transition">
+              Set Time
             </button>
           </div>
         </div>
@@ -1089,7 +1070,7 @@
           <tr>
             <td class="py-3">
               <div class="font-bold text-zinc-900">Mobile Crane Dispatch Charge</div>
-              <div class="text-[11px] text-zinc-500" id="inv-timeslot-desc">Scheduled Time Slot: 9:00 AM</div>
+              <div class="text-[11px] text-zinc-500" id="inv-timeslot-desc">Scheduled Time Slot: 9:00am</div>
             </td>
             <td class="py-3 text-right font-mono font-bold">$495.00</td>
           </tr>
@@ -1161,7 +1142,6 @@
       Dean: 'Bo-19'
     };
     const SCHEDULE_COLUMNS = ['Brett', 'CJ', 'Ryan', 'LeRoy', 'Nick', 'Dean', 'Overflow'];
-    const OPERATORS = ['Brett', 'CJ', 'Ryan', 'LeRoy', 'Nick', 'Dean'];
     const CRANE_TYPE_DRIVERS = {
       '100T W/jib': ['Brett', 'CJ']
     };
@@ -1210,42 +1190,39 @@
       }
     };
 
+    // Horizontal Schedule Grid Columns: Custom Time ("+") left of 8:00am, plus 8:00am, 9:00am, 10:00am, 12:00pm, 2:00pm, 4:00pm
+    const GRID_TIME_SLOTS = [
+      { id: 'custom', label: 'Custom Time', shortLabel: 'Custom', isCustom: true },
+      { id: '08:00', label: '8:00am', shortLabel: '8:00am' },
+      { id: '09:00', label: '9:00am', shortLabel: '9:00am' },
+      { id: '10:00', label: '10:00am', shortLabel: '10:00am' },
+      { id: '12:00', label: '12:00pm', shortLabel: '12:00pm' },
+      { id: '14:00', label: '2:00pm', shortLabel: '2:00pm' },
+      { id: '16:00', label: '4:00pm', shortLabel: '4:00pm' }
+    ];
+
+    const STANDARD_SLOT_IDS = ['08:00', '09:00', '10:00', '12:00', '14:00', '16:00'];
+
+    const TIME_SLOTS = [
+      { id: '07:00', label: '7:00am' },
+      { id: '07:30', label: '7:30am' },
+      { id: '08:00', label: '8:00am' },
+      { id: '08:30', label: '8:30am' },
+      { id: '09:00', label: '9:00am' },
+      { id: '10:00', label: '10:00am' },
+      { id: '11:00', label: '11:00am' },
+      { id: '12:00', label: '12:00pm' },
+      { id: '13:00', label: '1:00pm' },
+      { id: '14:00', label: '2:00pm' },
+      { id: '15:00', label: '3:00pm' },
+      { id: '16:00', label: '4:00pm' }
+    ];
+
     function getDriverColorTheme(name) {
       const normalized = normalizeDriverKey(name) || 'Overflow';
       return DRIVER_COLORS[normalized] || DRIVER_COLORS.Overflow;
     }
-    const TIME_SLOTS = [
-      { id: '07:00', label: '7:00 AM' },
-      { id: '07:30', label: '7:30 AM' },
-      { id: '08:00', label: '8:00 AM' },
-      { id: '08:30', label: '8:30 AM' },
-      { id: '09:00', label: '9:00 AM' },
-      { id: '10:00', label: '10:00 AM' },
-      { id: '11:00', label: '11:00 AM' },
-      { id: '12:00', label: '12:00 PM' },
-      { id: '13:00', label: '1:00 PM' },
-      { id: '14:00', label: '2:00 PM' },
-      { id: '15:00', label: '3:00 PM' },
-      { id: '16:00', label: '4:00 PM' }
-    ];
 
-    const GRID_TIME_SLOTS = [
-      { id: '08:00', label: '8:00 AM' },
-      { id: '10:00', label: '10:00 AM' },
-      { id: '12:00', label: '12:00 PM' },
-      { id: '14:00', label: '2:00 PM' },
-      { id: '16:00', label: '4:00 PM' }
-    ];
-
-    // Unified Black & White Card Styling for all columns & job cards
-    const CARD_STYLE = {
-      bg: 'bg-zinc-800/95',
-      text: 'text-white',
-      border: 'border-white/40',
-      badge: 'bg-white'
-    };
-
-    // Format Date as YYYY-MM-DD in local time
     function formatDateISO(d) {
       const year = d.getFullYear();
       const month = String(d.getMonth() + 1).padStart(2, '0');
@@ -1253,7 +1230,6 @@
       return `${year}-${month}-${day}`;
     }
 
-    // Parse YYYY-MM-DD safely into local Date
     function parseDateISO(isoStr) {
       if (!isoStr) return null;
       const parts = isoStr.split('-').map(Number);
@@ -1261,14 +1237,34 @@
       return new Date(parts[0], parts[1] - 1, parts[2]);
     }
 
-    // Format date without year (e.g., "Wed, Nov 25")
     function formatShortDateNoYear(isoStr) {
       const d = parseDateISO(isoStr);
       if (!d) return '';
       return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
     }
 
-    // Combine Site Address and City cleanly
+    function formatJobTimeslot(job) {
+      if (!job || !job.timeslot) return 'Time TBD';
+      if (job.timeslot === 'custom') {
+        return (job.customTime || '').trim() || 'Custom Time';
+      }
+      const found = TIME_SLOTS.find(s => s.id === job.timeslot);
+      return found ? found.label : job.timeslot;
+    }
+
+    function handleTimeslotSelectChange(prefix) {
+      const selectEl = document.getElementById(`${prefix}-timeslot`);
+      const customInput = document.getElementById(`${prefix}-custom-time`);
+      if (!selectEl || !customInput) return;
+
+      if (selectEl.value === 'custom') {
+        customInput.classList.remove('hidden');
+        customInput.focus();
+      } else {
+        customInput.classList.add('hidden');
+      }
+    }
+
     function formatJobAddress(job) {
       const addr = (job.address || '').trim();
       const city = (job.city || '').trim();
@@ -1278,7 +1274,6 @@
       return '';
     }
 
-    // Format Weight with commas + unit (e.g., "4,500 lb") when entered
     function formatJobWeight(job) {
       const raw = (job.weight || '').toString().trim();
       if (!raw) return '';
@@ -1288,7 +1283,6 @@
       return `${formattedNum} ${unit}`;
     }
 
-    // Combine Crane Type and Job Type cleanly (e.g., "50T • 85'")
     function formatJobSpecs(job) {
       const parts = [];
       if (job.craneType) parts.push(job.craneType);
@@ -1296,7 +1290,6 @@
       return parts.join(' • ');
     }
 
-    // Normalize legacy "Leroy" casing and format driver name with assigned truck number
     function normalizeDriverKey(name) {
       if (!name) return '';
       if (name.toLowerCase() === 'leroy') return 'LeRoy';
@@ -1310,7 +1303,6 @@
       return truck ? `${normalized} (${truck})` : normalized;
     }
 
-    // Filter Assign Driver dropdown options when Crane Type is selected (e.g. 100T W/jib -> Bo-24 & Bo-18)
     function updateDriverOptionsForCraneType(prefix) {
       const craneSelect = document.getElementById(`${prefix}-crane-type`);
       const driverSelect = document.getElementById(`${prefix}-driver`);
@@ -1333,13 +1325,13 @@
       driverSelect.value = allowedDrivers.includes(currentDriver) ? currentDriver : '';
     }
 
-    // Zero pre-loaded jobs for clean demo starts
     function getInitialSeedJobs() {
       return [];
     }
 
     // STATE
     let jobs = [];
+    let customColumnTimes = {};
     let currentTab = 'board';
     let boardViewMode = 'grid';
     let activeDriver = 'Brett';
@@ -1382,18 +1374,11 @@
         }
       }
 
-      const btnMobileAdd = document.getElementById('btn-mobile-add-job');
-      if (btnMobileAdd) {
-        btnMobileAdd.classList.toggle('hidden', !isMobile);
-      }
-
       if (save) {
         localStorage.setItem('bodean_device_view_mode', deviceViewMode);
       }
 
-      if (typeof renderScheduleGrid === 'function') {
-        renderScheduleGrid();
-      }
+      renderScheduleGrid();
     }
 
     function setThemeMode(mode, save = true) {
@@ -1422,32 +1407,19 @@
       selectedScheduleDate = new Date();
       initIntakeDatePicker();
 
-      // Close calendars, company, and city dropdowns when clicking anywhere outside
       document.addEventListener('click', function(e) {
         const dateWrapper = document.getElementById('date-picker-wrapper');
-        if (dateWrapper && !dateWrapper.contains(e.target)) {
-          closeIntakeCalendar();
-        }
+        if (dateWrapper && !dateWrapper.contains(e.target)) closeIntakeCalendar();
         const schedNavWrapper = document.getElementById('schedule-nav-wrapper');
-        if (schedNavWrapper && !schedNavWrapper.contains(e.target)) {
-          closeScheduleCalendar();
-        }
+        if (schedNavWrapper && !schedNavWrapper.contains(e.target)) closeScheduleCalendar();
         const formCompWrapper = document.getElementById('form-company-wrapper');
-        if (formCompWrapper && !formCompWrapper.contains(e.target)) {
-          closeCompanyDropdown('form');
-        }
+        if (formCompWrapper && !formCompWrapper.contains(e.target)) closeCompanyDropdown('form');
         const editCompWrapper = document.getElementById('edit-company-wrapper');
-        if (editCompWrapper && !editCompWrapper.contains(e.target)) {
-          closeCompanyDropdown('edit');
-        }
+        if (editCompWrapper && !editCompWrapper.contains(e.target)) closeCompanyDropdown('edit');
         const formCityWrapper = document.getElementById('form-city-wrapper');
-        if (formCityWrapper && !formCityWrapper.contains(e.target)) {
-          closeCityDropdown('form');
-        }
+        if (formCityWrapper && !formCityWrapper.contains(e.target)) closeCityDropdown('form');
         const editCityWrapper = document.getElementById('edit-city-wrapper');
-        if (editCityWrapper && !editCityWrapper.contains(e.target)) {
-          closeCityDropdown('edit');
-        }
+        if (editCityWrapper && !editCityWrapper.contains(e.target)) closeCityDropdown('edit');
       });
 
       loadState();
@@ -1472,20 +1444,87 @@
         jobs = getInitialSeedJobs();
         saveState();
       }
+
+      const savedCustomTimes = localStorage.getItem('bodean_custom_col_times_v1');
+      if (savedCustomTimes) {
+        try {
+          customColumnTimes = JSON.parse(savedCustomTimes) || {};
+        } catch (e) {
+          customColumnTimes = {};
+        }
+      }
     }
 
     function saveState() {
       localStorage.setItem('bodean_dispatch_v3_5_bw', JSON.stringify(jobs));
+      localStorage.setItem('bodean_custom_col_times_v1', JSON.stringify(customColumnTimes));
     }
 
     function resetDemoData() {
       jobs = [];
+      customColumnTimes = {};
       saveState();
       renderApp();
       showToast('All jobs cleared.');
     }
 
-    // NON-BLOCKING TOAST NOTIFICATION
+    // =================================================================
+    // CUSTOM TIME COLUMN HEADER SELECTOR ("+" ICON POP-UP)
+    // =================================================================
+    function getActiveCustomColumnTime(dateISO) {
+      return (customColumnTimes[dateISO] || '').trim();
+    }
+
+    function openCustomTimeModal() {
+      const dateISO = formatDateISO(selectedScheduleDate);
+      const currentVal = getActiveCustomColumnTime(dateISO);
+
+      const inputEl = document.getElementById('custom-col-time-input');
+      inputEl.value = currentVal;
+
+      const resetBtn = document.getElementById('btn-reset-custom-time');
+      resetBtn.classList.toggle('hidden', !currentVal);
+
+      document.getElementById('modal-custom-time').classList.remove('hidden');
+      setTimeout(() => {
+        inputEl.focus();
+        inputEl.select();
+      }, 50);
+    }
+
+    function closeCustomTimeModal() {
+      document.getElementById('modal-custom-time').classList.add('hidden');
+    }
+
+    function applyCustomColumnTime(timeStr) {
+      const cleaned = (timeStr || '').trim();
+      if (!cleaned) {
+        showToast('Please enter a custom time.', 'error');
+        return;
+      }
+      const dateISO = formatDateISO(selectedScheduleDate);
+      customColumnTimes[dateISO] = cleaned;
+      saveState();
+      closeCustomTimeModal();
+      renderScheduleGrid();
+      showToast(`Custom column set to ${cleaned}`);
+    }
+
+    function handleCustomTimeFormSubmit(e) {
+      e.preventDefault();
+      const val = document.getElementById('custom-col-time-input').value;
+      applyCustomColumnTime(val);
+    }
+
+    function clearCustomColumnTime() {
+      const dateISO = formatDateISO(selectedScheduleDate);
+      delete customColumnTimes[dateISO];
+      saveState();
+      closeCustomTimeModal();
+      renderScheduleGrid();
+      showToast('Custom time column reset');
+    }
+
     function showToast(message, type = 'success') {
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
@@ -1670,7 +1709,7 @@
     }
 
     // =================================================================
-    // INTAKE POPOVER CALENDAR (NO YEAR, AUTO-SELECTS TODAY)
+    // INTAKE POPOVER CALENDAR
     // =================================================================
     function initIntakeDatePicker() {
       const today = new Date();
@@ -1789,7 +1828,7 @@
     }
 
     // =================================================================
-    // SCHEDULE JUMP MINI CALENDAR POPOVER (NEXT TO PREV / TODAY / NEXT)
+    // SCHEDULE JUMP MINI CALENDAR POPOVER
     // =================================================================
     function toggleScheduleCalendar(e) {
       if (e) e.stopPropagation();
@@ -1926,7 +1965,6 @@
       renderDriverView();
     }
 
-    // SCHEDULE DAY NAVIGATION
     function changeScheduleDay(delta) {
       selectedScheduleDate.setDate(selectedScheduleDate.getDate() + delta);
       renderScheduleGrid();
@@ -1956,6 +1994,7 @@
       const jobType = document.getElementById('form-job-type').value;
       const date = document.getElementById('form-date').value;
       const timeslot = document.getElementById('form-timeslot').value;
+      const customTime = timeslot === 'custom' ? document.getElementById('form-custom-time').value.trim() : '';
       const weight = document.getElementById('form-weight').value.trim();
       const weightUnit = document.getElementById('form-weight-unit').value || 'lb';
       const driver = document.getElementById('form-driver').value;
@@ -1977,6 +2016,7 @@
         jobType,
         date,
         timeslot,
+        customTime,
         weight,
         weightUnit,
         driver,
@@ -1994,7 +2034,6 @@
         if (parsed) selectedScheduleDate = parsed;
       }
 
-      // Reset form fields cleanly & re-select today's date
       document.getElementById('form-company').value = '';
       closeCompanyDropdown('form');
       document.getElementById('form-contractor').value = '';
@@ -2005,11 +2044,13 @@
       document.getElementById('form-crane-type').value = '';
       document.getElementById('form-job-type').value = '';
       document.getElementById('form-timeslot').value = '';
+      document.getElementById('form-custom-time').value = '';
+      document.getElementById('form-custom-time').classList.add('hidden');
       document.getElementById('form-weight').value = '';
       document.getElementById('form-weight-unit').value = 'lb';
+      document.getElementById('form-notes').value = '';
       updateDriverOptionsForCraneType('form');
       document.getElementById('form-driver').value = '';
-      document.getElementById('form-notes').value = '';
       initIntakeDatePicker();
 
       renderApp();
@@ -2017,18 +2058,28 @@
     }
 
     function quickBookSlot(dateStr, timeslot, colName) {
+      const presetCustomTime = timeslot === 'custom' ? getActiveCustomColumnTime(dateStr) : '';
+
       if (deviceViewMode === 'mobile') {
-        openCreateJobModal(dateStr, timeslot, colName);
+        openCreateJobModal(dateStr, timeslot, colName, presetCustomTime);
         return;
       }
 
       document.getElementById('form-date').value = dateStr;
       updateIntakeDateDisplay();
       document.getElementById('form-timeslot').value = timeslot;
+      handleTimeslotSelectChange('form');
+      if (timeslot === 'custom') {
+        document.getElementById('form-custom-time').value = presetCustomTime;
+      }
       document.getElementById('form-driver').value = colName || '';
 
       document.getElementById('intake-form').scrollIntoView({ behavior: 'smooth' });
-      document.getElementById('form-company').focus();
+      if (timeslot === 'custom' && !presetCustomTime) {
+        document.getElementById('form-custom-time').focus();
+      } else {
+        document.getElementById('form-company').focus();
+      }
     }
 
     // =================================================================
@@ -2059,7 +2110,7 @@
       unscheduled.forEach(job => {
         const fullAddress = formatJobAddress(job) || 'Address TBD';
         const dateText = job.date ? formatShortDateNoYear(job.date) : 'Date TBD';
-        const slotText = job.timeslot ? (TIME_SLOTS.find(s => s.id === job.timeslot)?.label || job.timeslot) : 'Time TBD';
+        const slotText = formatJobTimeslot(job);
         const weightText = formatJobWeight(job);
         const specsText = formatJobSpecs(job);
         const colorTheme = getDriverColorTheme(job.driver);
@@ -2078,7 +2129,7 @@
           <div class="font-extrabold text-white text-xs truncate">${job.company}</div>
           ${job.contractor ? `<div class="text-[10px] text-zinc-300 truncate"><i class="fa-solid fa-helmet-safety text-[9px] mr-1 text-zinc-400"></i>${job.contractor}</div>` : ''}
           ${specsText ? `<div class="text-[10px] font-bold text-zinc-200 truncate">${specsText}</div>` : ''}
-          ${job.notes ? `<div class="text-[10px] text-zinc-300 italic truncate"><i class="fa-solid fa-note-sticky text-[9px] mr-1 text-zinc-400"></i>${job.notes}</div>` : ''}
+          ${job.notes ? `<div class="text-[10px] text-zinc-300 italic truncate">${job.notes}</div>` : ''}
           <div class="flex items-center justify-between text-[10px] text-zinc-300 gap-1">
             <span class="truncate max-w-[130px]">${fullAddress}</span>
             <span class="font-mono text-zinc-400 shrink-0">${weightText ? `${weightText} • ` : ''}${job.po || 'No PO'}</span>
@@ -2088,7 +2139,7 @@
       });
     }
 
-    // RENDER OPERATOR & OVERFLOW SCHEDULE GRID (DRIVERS VERTICAL, TIME SLOTS HORIZONTAL)
+    // RENDER OPERATOR SCHEDULE GRID (DRIVERS VERTICAL, TIME SLOTS HORIZONTAL)
     function renderScheduleGrid() {
       const dateISO = formatDateISO(selectedScheduleDate);
       const todayISO = formatDateISO(new Date());
@@ -2105,31 +2156,42 @@
 
       const isMobile = deviceViewMode === 'mobile';
 
-      // Render Horizontal Header Row (Driver/Truck Column + 8:00 AM, 10:00 AM, 12:00 PM, 2:00 PM, 4:00 PM)
+      // Horizontal Header Row: Sticky Driver Label + Custom Time (+) + 8:00am, 9:00am, 10:00am, 12:00pm, 2:00pm, 4:00pm
       const headerRow = document.getElementById('grid-header-row');
       let headerHTML = isMobile
         ? `
-          <th class="py-2 px-1 w-[66px] text-left sticky left-0 z-20 bg-black sticky-col-shadow border-r border-zinc-800">
-            <span class="text-[10px] text-zinc-500 font-extrabold uppercase">Driver</span>
+          <th class="py-2 px-0.5 w-[52px] text-center sticky left-0 z-20 bg-black sticky-col-shadow border-r border-zinc-800">
+            <span class="text-[9px] text-zinc-500 font-extrabold uppercase">Driver</span>
           </th>
         `
         : `
           <th class="py-3 px-3 w-36 text-left sticky left-0 z-20 bg-black sticky-col-shadow border-r border-zinc-800">
-            <span class="text-zinc-500 font-extrabold uppercase">Driver</span>
+            <span class="text-zinc-500 font-extrabold uppercase">Driver / Unit</span>
           </th>
         `;
 
       GRID_TIME_SLOTS.forEach(slot => {
+        const activeCustomTime = slot.isCustom ? getActiveCustomColumnTime(dateISO) : '';
         if (isMobile) {
           headerHTML += `
-            <th class="py-2 px-0.5 text-center border-r border-zinc-800/80 overflow-hidden">
-              <span class="text-[9px] font-mono font-extrabold text-zinc-300 whitespace-nowrap">${slot.label}</span>
+            <th class="py-1.5 px-0.5 ${slot.isCustom ? 'w-10' : ''} text-center border-r border-zinc-800/80 overflow-hidden">
+              ${slot.isCustom
+                ? (activeCustomTime
+                    ? `<button type="button" onclick="openCustomTimeModal()" title="Change Custom Time (${activeCustomTime})" aria-label="Change Custom Time" class="w-full py-1 px-0.5 rounded-lg border border-white/70 bg-zinc-900 hover:bg-zinc-800 text-white text-[8px] font-bold tracking-tighter truncate transition">${activeCustomTime}</button>`
+                    : `<button type="button" onclick="openCustomTimeModal()" title="Enter Custom Time" aria-label="Enter Custom Time" class="w-full py-1 rounded-lg border border-zinc-800 hover:border-white bg-zinc-900 hover:bg-zinc-800 text-white text-[10px] font-extrabold inline-flex items-center justify-center transition"><i class="fa-solid fa-plus"></i></button>`)
+                : `<span class="text-[9px] font-bold tracking-tighter text-zinc-200 whitespace-nowrap">${slot.shortLabel}</span>`
+              }
             </th>
           `;
         } else {
           headerHTML += `
-            <th class="py-2.5 px-2 text-center min-w-[140px] border-r border-zinc-800/80">
-              <span class="text-xs font-mono font-extrabold text-zinc-200 whitespace-nowrap">${slot.label}</span>
+            <th class="py-2 px-2 text-center min-w-[125px] border-r border-zinc-800/80">
+              ${slot.isCustom
+                ? (activeCustomTime
+                    ? `<button type="button" onclick="openCustomTimeModal()" title="Change Custom Time" aria-label="Change Custom Time" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1 rounded-lg border border-white/70 hover:border-white bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-mono font-extrabold whitespace-nowrap transition"><span>${activeCustomTime}</span><i class="fa-solid fa-pen text-[9px] text-zinc-400"></i></button>`
+                    : `<button type="button" onclick="openCustomTimeModal()" title="Enter Custom Time" aria-label="Enter Custom Time" class="inline-flex items-center justify-center w-8 h-7 rounded-lg border border-zinc-700 hover:border-white bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-extrabold transition"><i class="fa-solid fa-plus"></i></button>`)
+                : `<span class="text-xs font-mono font-extrabold text-zinc-200 whitespace-nowrap">${slot.label}</span>`
+              }
             </th>
           `;
         }
@@ -2137,31 +2199,33 @@
 
       headerRow.innerHTML = headerHTML;
 
-      // Render Vertical Driver Rows (Brett, CJ, Ryan, LeRoy, Nick, Dean, Overflow)
+      // Vertical Rows: Brett, CJ, Ryan, LeRoy, Nick, Dean, Overflow
       const bodyRows = document.getElementById('grid-body-rows');
       bodyRows.innerHTML = '';
 
-      SCHEDULE_COLUMNS.forEach((colName, rowIndex) => {
+      SCHEDULE_COLUMNS.forEach((colName, rowIdx) => {
         const colLabel = formatDriverLabel(colName);
         const colColor = getDriverColorTheme(colName);
         const truckLabel = DRIVER_TRUCKS[colName] || 'Open';
-        const isDarkerRow = rowIndex % 2 === 0;
+        const isDarkerRow = rowIdx % 2 === 0;
 
         const tr = document.createElement('tr');
         tr.className = `${isDarkerRow ? 'bg-black' : 'bg-zinc-900'} hover:bg-zinc-800/40 transition`;
 
         let rowHTML = isMobile
           ? `
-            <td class="py-2 px-1 text-left sticky left-0 z-10 ${isDarkerRow ? 'bg-black' : 'bg-zinc-900'} sticky-col-shadow border-r border-zinc-800 align-middle">
-              <div class="flex items-center gap-1 leading-tight">
-                <span class="w-1.5 h-1.5 rounded-full ${colColor.dot} inline-block shrink-0"></span>
-                <span class="text-[10px] font-extrabold ${colColor.headerText} truncate">${colName}</span>
+            <td class="py-2 px-1 text-center sticky left-0 z-10 ${isDarkerRow ? 'bg-black' : 'bg-zinc-900'} sticky-col-shadow border-r border-zinc-800 overflow-hidden">
+              <div class="flex flex-col items-center justify-center leading-tight">
+                <div class="flex items-center justify-center gap-1 max-w-full">
+                  <span class="w-1.5 h-1.5 rounded-full ${colColor.dot} inline-block shrink-0"></span>
+                  <span class="text-[9px] font-extrabold ${colColor.headerText} truncate">${colName}</span>
+                </div>
+                <span class="text-[8px] font-mono font-bold text-zinc-400 truncate">${truckLabel}</span>
               </div>
-              <div class="text-[9px] font-mono font-bold text-zinc-400 pl-2.5 truncate">${truckLabel}</div>
             </td>
           `
           : `
-            <td class="py-3 px-3 text-left sticky left-0 z-10 ${isDarkerRow ? 'bg-black' : 'bg-zinc-900'} sticky-col-shadow border-r border-zinc-800 align-middle">
+            <td class="py-2.5 px-3 text-left sticky left-0 z-10 ${isDarkerRow ? 'bg-black' : 'bg-zinc-900'} sticky-col-shadow border-r border-zinc-800">
               <div class="flex items-center gap-2">
                 <span class="w-2.5 h-2.5 rounded-full ${colColor.dot} inline-block shrink-0"></span>
                 <span class="text-xs font-extrabold ${colColor.headerText} whitespace-nowrap">${colLabel}</span>
@@ -2171,17 +2235,22 @@
 
         GRID_TIME_SLOTS.forEach(slot => {
           const slotJobs = jobs.filter(j => {
-            if (j.date !== dateISO || j.timeslot !== slot.id) return false;
+            if (j.date !== dateISO || !j.timeslot) return false;
             const jobDriver = normalizeDriverKey(j.driver);
-            if (colName === 'Overflow') {
-              return jobDriver === 'Overflow' || !jobDriver;
+            const matchesDriver = colName === 'Overflow'
+              ? (jobDriver === 'Overflow' || !jobDriver)
+              : (jobDriver === colName);
+            if (!matchesDriver) return false;
+
+            if (slot.isCustom) {
+              return j.timeslot === 'custom' || !STANDARD_SLOT_IDS.includes(j.timeslot);
             }
-            return jobDriver === colName;
+            return j.timeslot === slot.id;
           });
 
           rowHTML += isMobile
             ? `<td class="p-0.5 align-top border-r border-b border-zinc-800/70 overflow-hidden">`
-            : `<td class="p-1.5 align-top border-r border-b border-zinc-800/70 min-w-[140px]">`;
+            : `<td class="p-1.5 align-top border-r border-b border-zinc-800/70 min-w-[125px]">`;
 
           if (slotJobs.length > 0) {
             slotJobs.forEach(job => {
@@ -2192,15 +2261,17 @@
               const cityOrAddr = formatJobAddress(job);
               const weightLabel = formatJobWeight(job);
               const specsLabel = formatJobSpecs(job);
+              const timeDisplay = formatJobTimeslot(job);
 
               if (isMobile) {
                 rowHTML += `
-                  <div onclick="openManageModal('${job.id}')" title="${job.company}${cityOrAddr ? ' • ' + cityOrAddr : ''}${job.notes ? ' • ' + job.notes : ''}"
+                  <div onclick="openManageModal('${job.id}')" title="${job.company}${cityOrAddr ? ' • ' + cityOrAddr : ''}"
                     class="cursor-pointer ${colColor.cardDark} border rounded-lg p-1 mb-0.5 shadow transition active:scale-95 space-y-0.5 overflow-hidden">
                     <div class="flex items-center justify-between gap-0.5">
                       <span class="font-extrabold text-white text-[9px] leading-tight truncate">${job.company}</span>
                       ${statusDot}
                     </div>
+                    ${slot.isCustom ? `<div class="text-[8px] font-mono font-bold text-white leading-tight truncate">${timeDisplay}</div>` : ''}
                     ${job.city ? `<div class="text-[8px] text-zinc-300 leading-tight truncate">${job.city}</div>` : ''}
                     ${job.craneType ? `<div class="text-[8px] font-mono font-bold ${colColor.accentText} leading-tight truncate">${job.craneType}</div>` : ''}
                   </div>
@@ -2211,13 +2282,12 @@
                     class="cursor-pointer ${colColor.cardDark} border rounded-xl p-2 mb-1 shadow transition hover:scale-[1.02] active:scale-95 space-y-1">
                     
                     <div class="flex items-center justify-between text-[10px]">
-                      <span class="font-mono font-bold ${colColor.accentText} truncate">${slot.label}</span>
+                      <span class="font-mono font-bold ${colColor.accentText} truncate max-w-[95px]">${timeDisplay}</span>
                       ${statusDot}
                     </div>
 
                     <div class="font-extrabold text-white text-xs leading-tight truncate">${job.company}</div>
                     ${job.contractor ? `<div class="text-[10px] text-zinc-300 truncate">${job.contractor}</div>` : ''}
-                    
                     ${specsLabel ? `<div class="text-[10px] font-bold text-zinc-200 truncate">${specsLabel}</div>` : ''}
                     ${cityOrAddr ? `<div class="text-[10px] text-zinc-300 truncate">${cityOrAddr}</div>` : ''}
                     ${job.notes ? `<div class="text-[10px] text-zinc-300 italic truncate">${job.notes}</div>` : ''}
@@ -2264,7 +2334,7 @@
         if (job.status === 'Accepted') statusBadge = `<span class="bg-white/15 text-white border border-white/40 px-2 py-0.5 rounded text-[11px] font-bold">Accepted</span>`;
         if (job.status === 'Done') statusBadge = `<span class="bg-white text-black px-2 py-0.5 rounded text-[11px] font-extrabold">Done</span>`;
 
-        const slotLabel = job.timeslot ? (TIME_SLOTS.find(s => s.id === job.timeslot)?.label || job.timeslot) : 'Time TBD';
+        const slotLabel = formatJobTimeslot(job);
         const dateLabel = job.date ? formatShortDateNoYear(job.date) : 'Date TBD';
         const fullAddress = formatJobAddress(job) || 'Site Address TBD';
         const weightLabel = formatJobWeight(job);
@@ -2318,12 +2388,10 @@
 
       const truckNum = DRIVER_TRUCKS[activeDriver] || 'Bo-24';
       const driverColor = getDriverColorTheme(activeDriver);
-      const mobileBadge = document.getElementById('driver-cab-truck-badge');
       const desktopBadge = document.getElementById('driver-cab-truck-badge-desktop');
       const activeLabel = document.getElementById('driver-cab-active-label');
       const statusDot = document.getElementById('driver-cab-status-dot');
 
-      if (mobileBadge) mobileBadge.innerText = truckNum;
       if (desktopBadge) desktopBadge.innerText = `Truck: ${truckNum}`;
       if (activeLabel) activeLabel.innerText = formatDriverLabel(activeDriver);
       if (statusDot) statusDot.className = `w-2.5 h-2.5 rounded-full ${driverColor.dot} inline-block`;
@@ -2347,7 +2415,7 @@
       }
 
       targetList.forEach(job => {
-        const slotLabel = job.timeslot ? (TIME_SLOTS.find(s => s.id === job.timeslot)?.label || job.timeslot) : 'Time TBD';
+        const slotLabel = formatJobTimeslot(job);
         const dateLabel = job.date ? formatShortDateNoYear(job.date) : 'Date TBD';
         const fullAddress = formatJobAddress(job);
         const weightLabel = formatJobWeight(job);
@@ -2425,10 +2493,11 @@
             </div>
           </div>
 
+          ${job.notes ? `<div class="bg-zinc-800/70 border border-zinc-700 rounded-xl px-3 py-2 text-xs text-zinc-200"><span class="font-bold text-white">Notes:</span> ${job.notes}</div>` : ''}
+
           <div class="bg-black p-3 rounded-xl border border-zinc-800 space-y-1">
             <div class="text-[11px] text-zinc-400">Site Address:</div>
             ${addressBlock}
-            ${job.notes ? `<div class="pt-1.5 mt-1.5 border-t border-zinc-800/80 text-xs text-zinc-200"><span class="text-zinc-400 font-semibold">Notes:</span> ${job.notes}</div>` : ''}
             ${quickActionsHTML}
           </div>
 
@@ -2438,7 +2507,6 @@
       });
     }
 
-    // DRIVER WORKFLOW ACTIONS
     function acceptJobDriver(jobId) {
       const job = jobs.find(j => j.id === jobId);
       if (job) {
@@ -2455,23 +2523,19 @@
       if (job) {
         job.status = 'Done';
         job.completedAt = new Date().toISOString();
-        
         const doneJobs = jobs.filter(j => j.invoiceNum);
         job.invoiceNum = `BD-INV-${1001 + doneJobs.length}`;
-
         saveState();
         renderApp();
         showToast(`Invoice ${job.invoiceNum} generated`);
       }
     }
 
-    // RENDER INVOICES VIEW
     function renderInvoicesView() {
       const container = document.getElementById('invoices-list');
       container.innerHTML = '';
 
       const doneJobs = jobs.filter(j => j.status === 'Done');
-
       const count = doneJobs.length;
       const subtotal = count * FLAT_RATE;
       const totalBilled = subtotal * (1 + GST_RATE);
@@ -2490,7 +2554,7 @@
       }
 
       doneJobs.forEach(job => {
-        const slotLabel = job.timeslot ? (TIME_SLOTS.find(s => s.id === job.timeslot)?.label || job.timeslot) : 'Time TBD';
+        const slotLabel = formatJobTimeslot(job);
         const dateLabel = job.date || 'Date TBD';
 
         const card = document.createElement('div');
@@ -2513,7 +2577,7 @@
     }
 
     // =================================================================
-    // ADD / MANAGE JOB MODAL (POP-UP WINDOW FOR CREATE & EDIT)
+    // ADD / MANAGE JOB MODAL
     // =================================================================
     function getNextJobId() {
       const maxNum = jobs.reduce((max, j) => {
@@ -2523,7 +2587,7 @@
       return `BD-${maxNum + 1}`;
     }
 
-    function openCreateJobModal(dateStr, timeslot, colName) {
+    function openCreateJobModal(dateStr, timeslot, colName, presetCustomTime = '') {
       deleteConfirmPending = false;
       const nextId = getNextJobId();
 
@@ -2552,10 +2616,12 @@
       document.getElementById('edit-job-type').value = '';
       document.getElementById('edit-date').value = dateStr || formatDateISO(selectedScheduleDate);
       document.getElementById('edit-timeslot').value = timeslot || '';
+      document.getElementById('edit-custom-time').value = presetCustomTime || '';
+      handleTimeslotSelectChange('edit');
       document.getElementById('edit-weight').value = '';
       document.getElementById('edit-weight-unit').value = 'lb';
-      document.getElementById('edit-status').value = 'Open';
       document.getElementById('edit-notes').value = '';
+      document.getElementById('edit-status').value = 'Open';
 
       document.getElementById('modal-job-manage').classList.remove('hidden');
     }
@@ -2591,11 +2657,20 @@
       document.getElementById('edit-driver').value = normalizeDriverKey(job.driver) || '';
       document.getElementById('edit-job-type').value = job.jobType || '';
       document.getElementById('edit-date').value = job.date || '';
-      document.getElementById('edit-timeslot').value = job.timeslot || '';
+
+      if (job.timeslot && !STANDARD_SLOT_IDS.includes(job.timeslot)) {
+        document.getElementById('edit-timeslot').value = 'custom';
+        document.getElementById('edit-custom-time').value = job.customTime || formatJobTimeslot(job);
+      } else {
+        document.getElementById('edit-timeslot').value = job.timeslot || '';
+        document.getElementById('edit-custom-time').value = '';
+      }
+      handleTimeslotSelectChange('edit');
+
       document.getElementById('edit-weight').value = job.weight || '';
       document.getElementById('edit-weight-unit').value = job.weightUnit || 'lb';
-      document.getElementById('edit-status').value = job.status;
       document.getElementById('edit-notes').value = job.notes || '';
+      document.getElementById('edit-status').value = job.status;
 
       document.getElementById('modal-job-manage').classList.remove('hidden');
     }
@@ -2617,6 +2692,9 @@
         return;
       }
 
+      const selectedSlot = document.getElementById('edit-timeslot').value;
+      const customTimeVal = selectedSlot === 'custom' ? document.getElementById('edit-custom-time').value.trim() : '';
+
       if (mode === 'create') {
         const newJob = {
           id: jobId || getNextJobId(),
@@ -2629,7 +2707,8 @@
           craneType: document.getElementById('edit-crane-type').value,
           jobType: document.getElementById('edit-job-type').value,
           date: document.getElementById('edit-date').value,
-          timeslot: document.getElementById('edit-timeslot').value,
+          timeslot: selectedSlot,
+          customTime: customTimeVal,
           weight: document.getElementById('edit-weight').value.trim(),
           weightUnit: document.getElementById('edit-weight-unit').value || 'lb',
           notes: document.getElementById('edit-notes').value.trim(),
@@ -2670,7 +2749,8 @@
       job.craneType = document.getElementById('edit-crane-type').value;
       job.jobType = document.getElementById('edit-job-type').value;
       job.date = document.getElementById('edit-date').value;
-      job.timeslot = document.getElementById('edit-timeslot').value;
+      job.timeslot = selectedSlot;
+      job.customTime = customTimeVal;
       job.weight = document.getElementById('edit-weight').value.trim();
       job.weightUnit = document.getElementById('edit-weight-unit').value || 'lb';
       job.notes = document.getElementById('edit-notes').value.trim();
@@ -2693,7 +2773,6 @@
       showToast(`Saved changes to ${job.id}`);
     }
 
-    // Two-step inline delete (never uses confirm())
     function handleDeleteJob() {
       const delBtn = document.getElementById('btn-delete-job');
       if (!deleteConfirmPending) {
@@ -2718,7 +2797,7 @@
       const job = jobs.find(j => j.id === jobId);
       if (!job) return;
 
-      const slotLabel = job.timeslot ? (TIME_SLOTS.find(s => s.id === job.timeslot)?.label || job.timeslot) : 'Time TBD';
+      const slotLabel = formatJobTimeslot(job);
       const fullAddress = formatJobAddress(job) || 'Site Address TBD';
 
       document.getElementById('inv-num').innerText = job.invoiceNum || 'BD-INV-1001';
@@ -2748,7 +2827,7 @@
 
       doneJobs.forEach(j => {
         const invNum = j.invoiceNum || 'BD-INV-1001';
-        const slotLabel = j.timeslot ? (TIME_SLOTS.find(s => s.id === j.timeslot)?.label || j.timeslot) : 'Unscheduled';
+        const slotLabel = j.timeslot ? formatJobTimeslot(j) : 'Unscheduled';
         const fullAddress = formatJobAddress(j);
         const driverExport = j.driver ? formatDriverLabel(j.driver) : '';
         csv += `${invNum},${j.date || ''},"${j.company}","${j.contractor || ''}","${j.po || ''}","${fullAddress}","${driverExport}","${slotLabel}",495.00,24.75,519.75\n`;
