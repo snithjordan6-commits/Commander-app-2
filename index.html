@@ -33,6 +33,21 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    /* Prevent iOS Safari auto-zoom on form field focus in mobile view / touch screens */
+    @media screen and (max-width: 767px), (hover: none) and (pointer: coarse) {
+      input,
+      select,
+      textarea {
+        font-size: 16px !important;
+      }
+    }
+
+    body.mobile-view input,
+    body.mobile-view select,
+    body.mobile-view textarea {
+      font-size: 16px !important;
+    }
+
     /* Custom Scrollbar for horizontal calendar grid */
     .custom-scrollbar::-webkit-scrollbar {
       height: 6px;
@@ -1531,7 +1546,6 @@
       }
     };
 
-    // Horizontal Schedule Grid Columns: Custom Time ("+") left of 8:00am, plus 8:00am, 9:00am, 10:00am, 12:00pm, 2:00pm, 4:00pm
     const GRID_TIME_SLOTS = [
       { id: 'custom', label: 'Custom Time', shortLabel: 'Custom', isCustom: true },
       { id: '08:00', label: '8:00am', shortLabel: '8:00am' },
@@ -1593,7 +1607,6 @@
       return found ? found.label : job.timeslot;
     }
 
-    // Parse standard (HH:MM) or custom (e.g. "6:30am", "1:15 PM") times into minutes from midnight for sorting
     function parseTimeToMinutes(rawStr) {
       const str = (rawStr || '').trim();
       if (!str) return Number.MAX_SAFE_INTEGER;
@@ -1626,7 +1639,6 @@
       return parseTimeToMinutes(job.timeslot);
     }
 
-    // Sort jobs earliest to latest by Date, then Time Slot (with TBD dates/times at the bottom)
     function sortJobsChronologically(list) {
       return [...list].sort((a, b) => {
         const dateA = (a.date || '').trim() || '9999-99-99';
@@ -1792,8 +1804,8 @@
           btnLight.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-white text-black shadow flex items-center justify-center';
           btnDark.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-zinc-400 hover:text-white flex items-center justify-center';
         } else {
-          btnLight.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-zinc-400 hover:text-white flex items-center justify-center';
           btnDark.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-white text-black shadow flex items-center justify-center';
+          btnLight.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-zinc-400 hover:text-white flex items-center justify-center';
         }
       }
 
@@ -1867,60 +1879,6 @@
         }
       }
 
-      if (!localStorage.getItem('bodean_sim_brett_10_12_v1')) {
-        const todayISO = formatDateISO(new Date());
-        const simJobs = [
-          {
-            company: 'Roofmart Surrey',
-            contractor: 'Apex Roofing',
-            po: 'PO-4410',
-            city: 'Surrey',
-            address: '15240 Fraser Hwy',
-            craneType: '100T W/jib',
-            jobType: 'Jib',
-            date: todayISO,
-            timeslot: '10:00',
-            customTime: '',
-            weight: '5200',
-            weightUnit: 'lb',
-            driver: 'Brett',
-            notes: 'Roof lift bundles on north side, call foreman on arrival',
-            status: 'Accepted',
-            completedAt: null,
-            invoiceNum: null,
-            invoice: null
-          },
-          {
-            company: 'Convoy Supply Surrey',
-            contractor: 'Pacific Peak Roofing',
-            po: 'PO-4418',
-            city: 'Langley',
-            address: '20450 88 Ave',
-            craneType: '100T',
-            jobType: '100T',
-            date: todayISO,
-            timeslot: '12:00',
-            customTime: '',
-            weight: '6800',
-            weightUnit: 'lb',
-            driver: 'Brett',
-            notes: 'Commercial flat roof drop, south loading lane',
-            status: 'Accepted',
-            completedAt: null,
-            invoiceNum: null,
-            invoice: null
-          }
-        ];
-
-        simJobs.forEach(sim => {
-          jobs.push({ id: getNextJobId(), ...sim });
-        });
-
-        localStorage.setItem('bodean_sim_brett_10_12_v1', '1');
-        saveState();
-      }
-
-      // Auto-lock any existing job that is already assigned to a driver
       let upgradedStatus = false;
       jobs.forEach(j => {
         const d = normalizeDriverKey(j.driver);
@@ -2839,7 +2797,6 @@
       }
     }
 
-    // SCHEDULE DAY NAVIGATION
     function changeScheduleDay(delta) {
       selectedScheduleDate.setDate(selectedScheduleDate.getDate() + delta);
       renderScheduleGrid();
@@ -2850,7 +2807,6 @@
       renderScheduleGrid();
     }
 
-    // INTAKE FORM SUBMISSION & QUICK SLOT BOOKING
     function handleAddJob(e) {
       e.preventDefault();
       const company = document.getElementById('form-company').value.trim();
@@ -3012,7 +2968,6 @@
       });
     }
 
-    // RENDER OPERATOR SCHEDULE GRID (DRIVERS VERTICAL, TIME SLOTS HORIZONTAL)
     function renderScheduleGrid() {
       const dateISO = formatDateISO(selectedScheduleDate);
       const todayISO = formatDateISO(new Date());
@@ -3029,7 +2984,6 @@
 
       const isMobile = deviceViewMode === 'mobile';
 
-      // Horizontal Header Row: Sticky Driver Label + Custom Time (+) + 8:00am, 9:00am, 10:00am, 12:00pm, 2:00pm, 4:00pm
       const headerRow = document.getElementById('grid-header-row');
       let headerHTML = isMobile
         ? `
@@ -3072,7 +3026,6 @@
 
       headerRow.innerHTML = headerHTML;
 
-      // Vertical Rows: Brett, CJ, Ryan, LeRoy, Nick, Dean, Overflow
       const bodyRows = document.getElementById('grid-body-rows');
       bodyRows.innerHTML = '';
 
@@ -3190,7 +3143,6 @@
       });
     }
 
-    // RENDER LIST VIEW
     function renderBoardListView() {
       const container = document.getElementById('board-jobs-list');
       container.innerHTML = '';
@@ -3254,7 +3206,6 @@
       });
     }
 
-    // RENDER DRIVER CAB VIEW
     function renderDriverView() {
       const container = document.getElementById('driver-jobs-feed');
       container.innerHTML = '';
@@ -3371,7 +3322,6 @@
         const card = document.createElement('div');
 
         if (driverCardStyle === 'header') {
-          // OPTION 2: Solid Driver-Color Header Banner + Crisp Cab Card Body
           card.className = `bg-zinc-900 border-2 ${cardColor.frameClass} rounded-2xl overflow-hidden shadow-lg`;
           card.innerHTML = `
             <div class="${cardColor.bannerClass} px-4 py-2 flex items-center justify-between gap-2">
@@ -3409,7 +3359,6 @@
             </div>
           `;
         } else {
-          // OPTION 1 (fill), OPTION 3 (leftbar), OPTION 4 (frame)
           let cardShellClass = `border-2 ${cardColor.cardDark} rounded-2xl p-4 space-y-3 shadow-lg`;
           let timePillClass = 'bg-black/75 text-white border border-white/25';
 
@@ -3457,72 +3406,6 @@
       });
     }
 
-    function markJobDoneDriver(jobId) {
-      const job = jobs.find(j => j.id === jobId);
-      if (job) {
-        if (!job.driver || job.driver === 'Overflow') {
-          job.driver = activeDriver;
-        }
-        job.status = 'Done';
-        job.completedAt = new Date().toISOString();
-        if (!job.invoiceNum) {
-          const doneJobs = jobs.filter(j => j.invoiceNum);
-          job.invoiceNum = `BD-INV-${1001 + doneJobs.length}`;
-        }
-        saveState();
-        renderApp();
-        showToast(`Invoice ${job.invoiceNum} generated`);
-      }
-    }
-
-    function renderInvoicesView() {
-      const container = document.getElementById('invoices-list');
-      container.innerHTML = '';
-
-      const doneJobs = jobs.filter(j => j.status === 'Done');
-      const count = doneJobs.length;
-      const subtotal = count * FLAT_RATE;
-      const totalBilled = subtotal * (1 + GST_RATE);
-
-      document.getElementById('stat-completed-count').innerText = count;
-      document.getElementById('stat-subtotal-rev').innerText = `$${subtotal.toFixed(2)}`;
-      document.getElementById('stat-total-billed').innerText = `$${totalBilled.toFixed(2)}`;
-
-      if (doneJobs.length === 0) {
-        container.innerHTML = `
-          <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 text-center text-xs text-zinc-500">
-            No completed invoices yet. Mark jobs as "Done" in Driver View to auto-generate invoices.
-          </div>
-        `;
-        return;
-      }
-
-      doneJobs.forEach(job => {
-        const slotLabel = formatJobTimeslot(job);
-        const dateLabel = job.date || 'Date TBD';
-
-        const card = document.createElement('div');
-        card.className = "bg-zinc-900 border border-zinc-800 rounded-2xl p-4 flex items-center justify-between shadow-md";
-        card.innerHTML = `
-          <div class="space-y-0.5">
-            <div class="font-mono font-bold text-zinc-200 text-xs">${job.invoiceNum || 'BD-INV-1001'}</div>
-            <div class="font-extrabold text-white text-sm">${job.company}</div>
-            <div class="text-xs text-zinc-400 font-mono">${job.po || 'No PO'} • ${dateLabel} @ ${slotLabel} • Driver: ${job.driver ? formatDriverLabel(job.driver) : 'Dean (Bo-19)'}</div>
-          </div>
-          <div class="text-right space-y-1.5">
-            <div class="font-mono font-black text-white text-base">$519.75</div>
-            <button onclick="viewInvoiceModal('${job.id}')" class="bg-zinc-800 hover:bg-zinc-700 text-white text-xs px-3 py-1.5 rounded-xl font-bold border border-zinc-700 transition">
-              View Invoice
-            </button>
-          </div>
-        `;
-        container.appendChild(card);
-      });
-    }
-
-    // =================================================================
-    // MANUAL DRIVER INVOICE TEMPLATE & INVOICES VIEW
-    // =================================================================
     function getAllCreatedInvoices() {
       const list = [];
       jobs.forEach(j => {
@@ -4173,11 +4056,6 @@
       showToast(`Deleted job ${jobId}`);
     }
 
-    // =================================================================
-    // INVOICE MODAL & SAGE CSV EXPORT
-    // =================================================================
-    // INVOICE PREVIEW MODAL & SAGE CSV EXPORT
-    // =================================================================
     function viewInvoiceModal(refId, source = 'job') {
       let inv = null;
       if (source === 'manual') {
