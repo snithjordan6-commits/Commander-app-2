@@ -3623,7 +3623,13 @@
       const inputEl = document.getElementById(`${prefix}-company`);
       const dropdownEl = document.getElementById(`${prefix}-company-dropdown`);
       if (!inputEl || !dropdownEl) return;
-      renderCompanyDropdown(prefix, inputEl.value);
+      const val = inputEl.value || '';
+      renderCompanyDropdown(prefix, val);
+      if (val.trim().length > 0) {
+        dropdownEl.classList.remove('hidden');
+      } else {
+        dropdownEl.classList.add('hidden');
+      }
     }
 
     function selectCompanyOption(prefix, companyName) {
