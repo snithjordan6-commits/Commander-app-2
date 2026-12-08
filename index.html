@@ -3001,56 +3001,94 @@
       });
     };
 
-    function loadState() {
-      const saved = localStorage.getItem('bodean_dispatch_v3_5_bw');
-      if (saved) {
-        try {
-          jobs = JSON.parse(saved);
-        } catch (e) {
-          jobs = getInitialSeedJobs();
-        }
-      } else {
+
+    function applyServerState(remoteState) {
+      if (!remoteState || typeof remoteState !== 'object') return;
+      isApplyingRemoteState = true;
+      try {
+        jobs = Array.isArray(remoteState.jobs) ? remoteState.jobs : [];
+        manualInvoices = Array.isArray(remoteState.manualInvoices) ? remoteState.manualInvoices : [];
+        toolboxRecords = Array.isArray(remoteState.toolboxRecords) ? remoteState.toolboxRecords : [];
+        customColumnTimes =
+          remoteState.customColumnTimes && typeof remoteState.customColumnTimes === 'object'
+            ? remoteState.customColumnTimes
+            : {};
+
+        localStorage.setItem('bodean_dispatch_v3_5_bw', JSON.stringify(jobs));
+        localStorage.setItem('bodean_custom_col_times_v1', JSON.stringify(customColumnTimes));
+        localStorage.setItem('bodean_manual_invoices_v1', JSON.stringify(manualInvoices));
+        localStorage.setItem('bodean_toolbox_waivers_v1', JSON.stringify(toolboxRecords));
+      } finally {
+        isApplyingRemoteState = false;
+      }
+    }
+
+    function connectLiveSyncSocket() {
+      if (window.location.protocol === 'file:') return;
+      const wsProto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+      const wsUrl = `${wsProto}//${window.location.host}`;
+
+      try {
+        syncSocket = new WebSocket(wsUrl);
+        syncSocket.onmessage = (event) => {
+          try {
+            const msg = JSON.parse(event.data);
+            if (msg && msg.type === 'state-updated' && msg.state) {
+              applyServerState(msg.state);
+              const activeTag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
+              const isTyping = activeTag === 'input' || activeTag === 'textarea' || activeTag === 'select';
+              const isDrawing = invSignOffIsDrawing || tbSignOffIsDrawing || Boolean(tbActiveCrewDrawKey);
+              if (!isTyping && !isDrawing) {
+                renderApp();
+              }
+            }
+          } catch (err) {
+            console.error('Live sync parse error:', err);
+          }
+        };
+        syncSocket.onclose = () => {
+          setTimeout(connectLiveSyncSocket, 2500);
+        };
+      } catch (err) {
+        console.error('WebSocket connection error:', err);
+      }
+    }
+
+    async function loadState() {
+      try {
+        const saved = localStorage.getItem('bodean_dispatch_v3_5_bw');
+        jobs = saved ? JSON.parse(saved) : getInitialSeedJobs();
+      } catch (e) {
         jobs = getInitialSeedJobs();
-        saveState();
+      }
+      try {
+        customColumnTimes = JSON.parse(localStorage.getItem('bodean_custom_col_times_v1') || '{}') || {};
+      } catch (e) {
+        customColumnTimes = {};
+      }
+      try {
+        manualInvoices = JSON.parse(localStorage.getItem('bodean_manual_invoices_v1') || '[]') || [];
+      } catch (e) {
+        manualInvoices = [];
+      }
+      try {
+        toolboxRecords = JSON.parse(localStorage.getItem('bodean_toolbox_waivers_v1') || '[]') || [];
+      } catch (e) {
+        toolboxRecords = [];
       }
 
-      const savedCustomTimes = localStorage.getItem('bodean_custom_col_times_v1');
-      if (savedCustomTimes) {
+      if (window.location.protocol !== 'file:') {
         try {
-          customColumnTimes = JSON.parse(savedCustomTimes) || {};
-        } catch (e) {
-          customColumnTimes = {};
+          const res = await fetch('/api/state', { cache: 'no-store' });
+          if (res.ok) {
+            const serverState = await res.json();
+            applyServerState(serverState);
+            renderApp();
+          }
+        } catch (err) {
+          console.warn('Could not reach /api/state yet, using local cache:', err);
         }
-      }
-
-      const savedManualInvoices = localStorage.getItem('bodean_manual_invoices_v1');
-      if (savedManualInvoices) {
-        try {
-          manualInvoices = JSON.parse(savedManualInvoices) || [];
-        } catch (e) {
-          manualInvoices = [];
-        }
-      }
-
-      const savedToolbox = localStorage.getItem('bodean_toolbox_waivers_v1');
-      if (savedToolbox) {
-        try {
-          toolboxRecords = JSON.parse(savedToolbox) || [];
-        } catch (e) {
-          toolboxRecords = [];
-        }
-      }
-
-      let upgradedStatus = false;
-      jobs.forEach(j => {
-        const d = normalizeDriverKey(j.driver);
-        if (d && d !== 'Overflow' && j.status === 'Open') {
-          j.status = 'Accepted';
-          upgradedStatus = true;
-        }
-      });
-      if (upgradedStatus) {
-        saveState();
+        connectLiveSyncSocket();
       }
     }
 
@@ -3059,7 +3097,26 @@
       localStorage.setItem('bodean_custom_col_times_v1', JSON.stringify(customColumnTimes));
       localStorage.setItem('bodean_manual_invoices_v1', JSON.stringify(manualInvoices));
       localStorage.setItem('bodean_toolbox_waivers_v1', JSON.stringify(toolboxRecords));
-    }
+
+      if (isApplyingRemoteState || window.location.protocol === 'file:') return;
+
+      const payloadState = {
+        jobs,
+        manualInvoices,
+        toolboxRecords,
+        customColumnTimes
+      };
+
+      if (syncSocket && syncSocket.readyState === WebSocket.OPEN) {
+        syncSocket.send(JSON.stringify({ type: 'save-state', state: payloadState }));
+      } else {
+        fetch('/api/state', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payloadState)
+        }).catch((err) => console.error('Failed to sync state to server:', err));
+      }
+      }
 
     function resetDemoData() {
       jobs = [];
